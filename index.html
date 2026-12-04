@@ -41,10 +41,12 @@
   <style>
     @media print {
       @page {
-        size: auto;
-        margin: 8mm;
+        size: A6 portrait;
+        margin: 4mm;
       }
-      body {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
         background: #ffffff !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -52,19 +54,30 @@
       body * {
         visibility: hidden;
       }
-      /* MODE CETAK KARTU ID */
+      /* MODE CETAK KARTU ID UKURAN A6 (97mm x 140mm area efektif di dalam margin 4mm) */
       body:not(.printing-report) #modal-id-card {
         position: static !important;
+        inset: auto !important;
         background: transparent !important;
         padding: 0 !important;
+        margin: 0 auto !important;
         display: block !important;
+        width: 97mm !important;
+        max-width: 97mm !important;
       }
       body:not(.printing-report) #id-card-wrapper {
         box-shadow: none !important;
         border: none !important;
+        border-radius: 14px !important;
         margin: 0 auto !important;
-        width: 340px !important;
-        max-width: 340px !important;
+        padding: 0 !important;
+        width: 97mm !important;
+        max-width: 97mm !important;
+        height: 139mm !important;
+        max-height: 139mm !important;
+        overflow: hidden !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
       body:not(.printing-report) #print-area,
       body:not(.printing-report) #print-area * {
@@ -74,13 +87,25 @@
       }
       body:not(.printing-report) #print-area {
         position: relative !important;
-        width: 340px !important;
+        width: 97mm !important;
+        max-width: 97mm !important;
+        height: 139mm !important;
+        max-height: 139mm !important;
         margin: 0 auto !important;
-        border: 4px solid #D97706 !important;
-        border-radius: 20px !important;
+        padding: 3.5mm 4mm !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        border: 3px solid #D97706 !important;
+        border-radius: 14px !important;
         overflow: hidden !important;
         background: linear-gradient(to bottom, #3E2723, #5D4037, #292524) !important;
         color: #ffffff !important;
+      }
+      body:not(.printing-report) #print-area .card-inner-box {
+        padding: 3mm 3.5mm !important;
+        border-radius: 12px !important;
       }
       body:not(.printing-report) #print-area .bg-white {
         background-color: #ffffff !important;
@@ -97,9 +122,13 @@
         background-color: #fef3c7 !important;
         color: #78350f !important;
       }
+      /* UKURAN QR CODE TETAP DIPERTAHANKAN 116px x 116px (KOTAK 132px x 132px) */
       body:not(.printing-report) #card-qrcode-box {
         width: 132px !important;
         height: 132px !important;
+        min-width: 132px !important;
+        min-height: 132px !important;
+        padding: 8px !important;
         margin: 0 auto !important;
         overflow: hidden !important;
       }
@@ -108,10 +137,13 @@
         display: block !important;
         width: 116px !important;
         height: 116px !important;
+        min-width: 116px !important;
+        min-height: 116px !important;
       }
       body:not(.printing-report) #card-qrcode-box canvas {
         display: none !important;
       }
+      body:not(.printing-report) #card-modal-actions,
       body:not(.printing-report) #app-shell,
       body:not(.printing-report) #login-screen {
         display: none !important;
@@ -652,7 +684,6 @@
           </div>
         </div>
       </div>
-
       <!-- ===================================================== -->
       <!-- TAB BARU: MASTER DATA MATA LOMBA (INPUT & EDIT)       -->
       <!-- ===================================================== -->
@@ -1054,66 +1085,67 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL POPUP: KARTU REGISTRASI & KARTU PESERTA (QR CODE)   -->
+  <!-- MODAL POPUP: KARTU REGISTRASI & KARTU PESERTA (UKURAN A6) -->
   <!-- ========================================================= -->
-  <div id="modal-id-card" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
-    <div id="id-card-wrapper" class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border-4 border-pramuka-gold animate-bounce-once">
-      <!-- AREA YANG BISA DICETAK (IDENTIK 100% DENGAN TAMPILAN LAYAR) -->
-      <div id="print-area" class="bg-gradient-to-b from-pramuka-dark via-pramuka-primary to-stone-800 text-white p-6 text-center relative">
-        <div class="flex items-center justify-center gap-2.5 mb-3 border-b border-amber-500/40 pb-3">
-          <img id="card-logo-img" src="" alt="Logo" class="w-10 h-10 object-contain bg-white rounded-lg p-0.5 hidden" />
-          <div class="text-left">
-            <p class="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider leading-tight">LT III Kwarcab Tangerang</p>
-            <p id="card-header-subtitle" class="text-[9px] text-stone-200 uppercase">Tahun 2026 • Kartu Registrasi</p>
-          </div>
-        </div>
-
-        <div id="card-status-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold uppercase tracking-wider mb-3 shadow">
-          <i class="fa-solid fa-circle-check mr-1"></i> KARTU REGISTRASI
-        </div>
-
-        <div class="bg-white text-stone-900 rounded-2xl p-4 shadow-inner space-y-2">
-          <p id="card-number-label" class="text-[10px] font-bold text-stone-400 uppercase">Nomor Registrasi</p>
-          <h3 id="card-no-peserta" class="text-2xl font-black text-pramuka-dark tracking-wider">REG-001</h3>
-          <p id="card-sub-no-info" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 py-0.5 px-2 rounded-md inline-block"></p>
-
-          <div class="border-t border-b border-stone-200 py-2 my-1">
-            <p class="text-[10px] font-bold text-stone-400 uppercase">Nama Regu</p>
-            <h4 id="card-nama-regu" class="text-lg font-extrabold text-pramuka-primary uppercase leading-tight">REGU HARIMAU</h4>
-            <span id="card-kategori-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-900 uppercase">REGU PUTRA</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 text-left text-xs pt-1">
-            <div class="bg-stone-100 p-2 rounded-lg">
-              <span class="block text-[9px] font-bold text-stone-400 uppercase">Kwarran</span>
-              <span id="card-kwarran" class="font-bold text-stone-800">-</span>
-            </div>
-            <div class="bg-stone-100 p-2 rounded-lg">
-              <span class="block text-[9px] font-bold text-stone-400 uppercase">No. Gudep</span>
-              <span id="card-gudep" class="font-bold text-stone-800">-</span>
+  <div id="modal-id-card" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 backdrop-blur-xs overflow-y-auto">
+    <div id="id-card-wrapper" class="bg-white rounded-2xl shadow-2xl w-[366px] max-w-full overflow-hidden border-[3px] border-pramuka-gold animate-bounce-once my-auto">
+      <!-- AREA CETAK A6 PORTRAIT (105mm x 148mm) DENGAN UKURAN QR CODE TETAP 116px -->
+      <div id="print-area" class="bg-gradient-to-b from-pramuka-dark via-pramuka-primary to-stone-800 text-white px-4 py-3.5 text-center relative flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-center gap-2 mb-2 border-b border-amber-500/40 pb-2">
+            <img id="card-logo-img" src="" alt="Logo" class="w-8 h-8 object-contain bg-white rounded-md p-0.5 hidden shrink-0" />
+            <div class="text-left">
+              <p class="text-[9.5px] font-extrabold text-amber-400 uppercase tracking-wider leading-tight">LT III Kwarcab Tangerang</p>
+              <p id="card-header-subtitle" class="text-[8.5px] text-stone-200 uppercase leading-tight">Tahun 2026 • Kartu Registrasi</p>
             </div>
           </div>
 
-          <!-- QR CODE RENDER -->
-          <div class="pt-3 flex flex-col items-center justify-center">
-            <div id="card-qrcode-box" class="p-2 bg-white border border-stone-200 rounded-xl flex items-center justify-center"></div>
+          <div id="card-status-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-[9.5px] font-extrabold uppercase tracking-wider mb-2 shadow">
+            <i class="fa-solid fa-circle-check mr-1"></i> KARTU REGISTRASI
           </div>
         </div>
 
-        <p id="card-timestamp" class="text-[10px] text-amber-200 mt-3 font-medium">Waktu Hadir: -</p>
+        <div class="card-inner-box bg-white text-stone-900 rounded-xl px-3 py-2.5 shadow-inner space-y-1.5">
+          <p id="card-number-label" class="text-[9px] font-bold text-stone-400 uppercase leading-none">Nomor Registrasi</p>
+          <h3 id="card-no-peserta" class="text-xl font-black text-pramuka-dark tracking-wider leading-tight">REG-001</h3>
+          <p id="card-sub-no-info" class="hidden text-[9.5px] font-bold text-emerald-700 bg-emerald-50 py-0.5 px-2 rounded inline-block leading-tight"></p>
+
+          <div class="border-t border-b border-stone-200 py-1.5 my-0.5">
+            <p class="text-[8.5px] font-bold text-stone-400 uppercase leading-none">Nama Regu</p>
+            <h4 id="card-nama-regu" class="text-sm font-extrabold text-pramuka-primary uppercase leading-snug mt-0.5">REGU HARIMAU</h4>
+            <span id="card-kategori-badge" class="inline-block mt-0.5 px-2 py-0.5 rounded text-[9px] font-extrabold bg-amber-100 text-amber-900 uppercase leading-none">REGU PUTRA</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 text-left text-[10.5px] leading-tight">
+            <div class="bg-stone-100 px-2 py-1 rounded-md">
+              <span class="block text-[8px] font-bold text-stone-400 uppercase">Kwarran</span>
+              <span id="card-kwarran" class="font-bold text-stone-800 block truncate">-</span>
+            </div>
+            <div class="bg-stone-100 px-2 py-1 rounded-md">
+              <span class="block text-[8px] font-bold text-stone-400 uppercase">No. Gudep</span>
+              <span id="card-gudep" class="font-bold text-stone-800 block truncate">-</span>
+            </div>
+          </div>
+
+          <!-- QR CODE RENDER (UKURAN TETAP 116px x 116px) -->
+          <div class="pt-1.5 flex flex-col items-center justify-center">
+            <div id="card-qrcode-box" class="w-[132px] h-[132px] p-2 bg-white border border-stone-200 rounded-xl flex items-center justify-center shrink-0"></div>
+          </div>
+        </div>
+
+        <p id="card-timestamp" class="text-[9px] text-amber-200 mt-2 font-medium leading-tight">Waktu Hadir: -</p>
       </div>
 
-      <div class="p-4 bg-stone-100 flex gap-2">
-        <button onclick="window.print()" class="flex-1 py-2.5 bg-pramuka-primary hover:bg-pramuka-dark text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-print"></i> Cetak Kartu
+      <div id="card-modal-actions" class="p-3 bg-stone-100 flex gap-2">
+        <button onclick="window.print()" class="flex-1 py-2 bg-pramuka-primary hover:bg-pramuka-dark text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-print"></i> Cetak Kartu (A6)
         </button>
-        <button onclick="closeIdCardModal()" class="flex-1 py-2.5 bg-stone-300 hover:bg-stone-400 text-stone-800 font-bold rounded-xl text-xs">
+        <button onclick="closeIdCardModal()" class="flex-1 py-2 bg-stone-300 hover:bg-stone-400 text-stone-800 font-bold rounded-xl text-xs">
           Tutup
         </button>
       </div>
     </div>
   </div>
-
   <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION LOGIC                              -->
   <!-- ========================================================= -->
@@ -1592,7 +1624,6 @@
       const tabelHeading = document.getElementById('tabel-penilaian-heading');
 
       if (isPeserta) {
-        // Peserta: Sembunyikan kolom Juri 1, Juri 2, dan Aksi sehingga langsung tampil Total
         navLabel.textContent = 'Nilai Regu Saya';
         bannerPeserta.classList.remove('hidden');
         inputCol.classList.add('hidden');
@@ -1604,7 +1635,6 @@
         tableCol.classList.add('lg:col-span-12');
         tabelHeading.textContent = `Rincian Perolehan Nilai - ${CURRENT_USER.namaRegu}`;
       } else {
-        // Admin & Juri: Tampilkan seluruh kolom penilaian
         navLabel.textContent = 'Penilaian';
         bannerPeserta.classList.add('hidden');
         inputCol.classList.remove('hidden');
