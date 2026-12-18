@@ -256,7 +256,7 @@
           </div>
           <p class="text-[11px] text-stone-500 mt-1.5">
             <i class="fa-solid fa-shield-halved text-pramuka-gold mr-1"></i>
-            Gunakan akun <b>Admin</b>, <b>Juri</b>, atau <b>Nomor Peserta</b> yang diberikan panitia.
+            Gunakan akun <b>Admin</b>, <b>Panitia</b>, <b>Juri</b>, atau <b>Nomor Peserta</b> yang diberikan panitia.
           </p>
         </div>
 
@@ -311,13 +311,13 @@
       <!-- NAVIGATION BAR -->
       <nav class="bg-pramuka-primary/90 border-t border-stone-700 overflow-x-auto">
         <div class="max-w-7xl mx-auto px-4 flex space-x-1 py-1.5 text-xs font-bold whitespace-nowrap">
-          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn admin-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn admin-only panitia-allowed px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
             <i class="fa-solid fa-chart-pie"></i> Dashboard
           </button>
-          <button onclick="switchTab('scan')" data-tab="scan" class="nav-btn admin-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
+          <button onclick="switchTab('scan')" data-tab="scan" class="nav-btn admin-only panitia-allowed px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
             <i class="fa-solid fa-qrcode"></i> Scan Daftar Ulang
           </button>
-          <button onclick="switchTab('penilaian')" data-tab="penilaian" class="nav-btn px-3.5 py-2 rounded-lg flex items-center gap-2 transition bg-amber-600/30 text-amber-200">
+          <button onclick="switchTab('penilaian')" data-tab="penilaian" class="nav-btn penilaian-nav px-3.5 py-2 rounded-lg flex items-center gap-2 transition bg-amber-600/30 text-amber-200">
             <i class="fa-solid fa-star-half-stroke"></i> <span id="nav-penilaian-label">Penilaian</span>
           </button>
           <button onclick="switchTab('lomba')" data-tab="lomba" class="nav-btn admin-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
@@ -329,7 +329,7 @@
           <button onclick="switchTab('users')" data-tab="users" class="nav-btn admin-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
             <i class="fa-solid fa-user-shield"></i> Data User
           </button>
-          <button onclick="switchTab('laporan')" data-tab="laporan" class="nav-btn admin-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
+          <button onclick="switchTab('laporan')" data-tab="laporan" class="nav-btn admin-only panitia-allowed px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
             <i class="fa-solid fa-file-pdf"></i> Laporan & PDF
           </button>
           <button onclick="switchTab('pengaturan')" data-tab="pengaturan" class="nav-btn admin-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
@@ -343,7 +343,7 @@
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6">
 
       <!-- ===================================================== -->
-      <!-- TAB 1: DASHBOARD (KHUSUS ADMIN)                       -->
+      <!-- TAB 1: DASHBOARD (ADMIN & PANITIA)                    -->
       <!-- ===================================================== -->
       <div id="tab-dashboard" class="tab-content space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -395,15 +395,15 @@
             <h2 class="font-bold text-pramuka-dark border-b pb-2 flex items-center gap-2">
               <i class="fa-solid fa-bolt text-pramuka-gold"></i> Pintasan Cepat Panitia
             </h2>
-            <button onclick="switchTab('scan')" class="admin-only w-full py-3 px-4 bg-pramuka-dark hover:bg-pramuka-primary text-white rounded-xl font-bold text-sm flex items-center justify-between shadow">
+            <button onclick="switchTab('scan')" class="admin-only panitia-allowed w-full py-3 px-4 bg-pramuka-dark hover:bg-pramuka-primary text-white rounded-xl font-bold text-sm flex items-center justify-between shadow">
               <span><i class="fa-solid fa-qrcode mr-2 text-amber-400"></i> Buka Scanner Daftar Ulang</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
-            <button onclick="switchTab('penilaian')" class="w-full py-3 px-4 bg-pramuka-gold hover:bg-amber-700 text-white rounded-xl font-bold text-sm flex items-center justify-between shadow">
+            <button onclick="switchTab('penilaian')" class="penilaian-nav w-full py-3 px-4 bg-pramuka-gold hover:bg-amber-700 text-white rounded-xl font-bold text-sm flex items-center justify-between shadow">
               <span><i class="fa-solid fa-pen-to-square mr-2"></i> Input / Impor Penilaian Lomba</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
-            <button onclick="switchTab('laporan')" class="admin-only w-full py-3 px-4 bg-stone-700 hover:bg-stone-800 text-white rounded-xl font-bold text-sm flex items-center justify-between shadow">
+            <button onclick="switchTab('laporan')" class="admin-only panitia-allowed w-full py-3 px-4 bg-stone-700 hover:bg-stone-800 text-white rounded-xl font-bold text-sm flex items-center justify-between shadow">
               <span><i class="fa-solid fa-print mr-2 text-amber-300"></i> Cetak Laporan Putra / Putri PDF</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
@@ -835,7 +835,7 @@
       </div>
 
       <!-- ===================================================== -->
-      <!-- TAB 5: DATA USER (ADMIN, JURI & PESERTA)              -->
+      <!-- TAB 5: DATA USER (ADMIN, PANITIA, JURI & PESERTA)     -->
       <!-- ===================================================== -->
       <div id="tab-users" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -851,6 +851,7 @@
                 <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Role / Hak Akses *</label>
                 <select id="user-role" onchange="onUserRoleChange()" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-pramuka-gold outline-none">
                   <option value="Admin">Admin (Akses Semua Menu)</option>
+                  <option value="Panitia">Panitia (Dashboard, Scan & Laporan PDF)</option>
                   <option value="Juri">Juri (Hanya Akses Penilaian)</option>
                   <option value="Peserta">Peserta (Hanya Akses Nilai Regunya)</option>
                 </select>
@@ -859,7 +860,7 @@
 
               <div>
                 <label id="user-nama-label" class="block text-xs font-bold text-stone-600 uppercase mb-1">Username / Nama Pengguna *</label>
-                <input type="text" id="user-nama" list="list-user-peserta-options" required placeholder="Contoh: Admin1 / JuriPionering..."
+                <input type="text" id="user-nama" list="list-user-peserta-options" required placeholder="Contoh: Admin1 / Panitia1 / JuriPionering..."
                   class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-pramuka-gold outline-none" />
                 <datalist id="list-user-peserta-options"></datalist>
               </div>
@@ -1240,6 +1241,10 @@
         labelEl.textContent = 'Username Juri *';
         inputEl.placeholder = 'Contoh: JuriPionering / Juri1...';
         hintEl.textContent = 'Juri hanya dapat mengakses halaman Penilaian (Input, Edit & Impor Excel).';
+      } else if (role === 'Panitia') {
+        labelEl.textContent = 'Username Panitia *';
+        inputEl.placeholder = 'Contoh: PanitiaRegistrasi / Panitia1...';
+        hintEl.textContent = 'Panitia hanya dapat mengakses Dashboard, Scan Daftar Ulang, dan Laporan & PDF.';
       } else {
         labelEl.textContent = 'Username Admin *';
         inputEl.placeholder = 'Contoh: Admin1 / PanitiaUtama...';
@@ -1517,7 +1522,7 @@
     }
 
     // =========================================================
-    // SISTEM LOGIN & LOGOUT (ADMIN, JURI, PESERTA)
+    // SISTEM LOGIN & LOGOUT (ADMIN, PANITIA, JURI, PESERTA)
     // =========================================================
     function togglePassVisibility() {
       const inp = document.getElementById('login-password');
@@ -1538,6 +1543,7 @@
 
       let normalizedRole = 'Juri';
       if (roleLower === 'admin') normalizedRole = 'Admin';
+      else if (roleLower === 'panitia') normalizedRole = 'Panitia';
       else if (roleLower === 'peserta') normalizedRole = 'Peserta';
       else normalizedRole = 'Juri';
 
@@ -1607,10 +1613,21 @@
 
       const roleLower = String(CURRENT_USER.role || '').toLowerCase();
       const isAdmin = roleLower === 'admin';
+      const isPanitia = roleLower === 'panitia';
       const isPeserta = roleLower === 'peserta';
 
       document.querySelectorAll('.admin-only').forEach(el => {
-        el.style.display = isAdmin ? '' : 'none';
+        if (isAdmin) {
+          el.style.display = '';
+        } else if (isPanitia && el.classList.contains('panitia-allowed')) {
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      document.querySelectorAll('.penilaian-nav').forEach(el => {
+        el.style.display = isPanitia ? 'none' : '';
       });
 
       const navLabel = document.getElementById('nav-penilaian-label');
@@ -1649,7 +1666,7 @@
 
       refreshAllViews();
 
-      if (isAdmin) {
+      if (isAdmin || isPanitia) {
         switchTab('dashboard');
       } else {
         switchTab('penilaian');
@@ -1668,8 +1685,13 @@
     function switchTab(tabName) {
       const roleLower = CURRENT_USER ? String(CURRENT_USER.role || '').toLowerCase() : '';
       const isAdmin = roleLower === 'admin';
+      const isPanitia = roleLower === 'panitia';
 
-      if (!isAdmin && tabName !== 'penilaian') {
+      if (isPanitia) {
+        if (!['dashboard', 'scan', 'laporan'].includes(tabName)) {
+          tabName = 'dashboard';
+        }
+      } else if (!isAdmin && tabName !== 'penilaian') {
         tabName = 'penilaian';
       }
 
@@ -2380,7 +2402,7 @@
     }
 
     // =========================================================
-    // CRUD DATA USER (ADMIN, JURI & PESERTA)
+    // CRUD DATA USER (ADMIN, PANITIA, JURI & PESERTA)
     // =========================================================
     document.getElementById('form-user').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2429,7 +2451,9 @@
       const roleLower = roleRaw.toLowerCase();
       document.getElementById('user-role').value = roleLower === 'admin'
         ? 'Admin'
-        : (roleLower === 'peserta' ? 'Peserta' : 'Juri');
+        : (roleLower === 'panitia'
+          ? 'Panitia'
+          : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
       onUserRoleChange();
 
       document.getElementById('form-user-title').innerHTML = `<i class="fa-solid fa-pen text-amber-600 mr-1"></i> Edit User #${u['Nomor']}`;
@@ -2809,10 +2833,16 @@
       document.getElementById('tbody-users').innerHTML = filtered.length ? filtered.map(u => {
         const roleRaw = String(u['Role'] || 'Juri').trim();
         const roleLower = roleRaw.toLowerCase();
-        const roleLabel = roleLower === 'admin' ? 'Admin' : (roleLower === 'peserta' ? 'Peserta' : 'Juri');
+        const roleLabel = roleLower === 'admin'
+          ? 'Admin'
+          : (roleLower === 'panitia'
+            ? 'Panitia'
+            : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
         const badgeClass = roleLower === 'admin'
           ? 'bg-amber-100 text-amber-800'
-          : (roleLower === 'peserta' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800');
+          : (roleLower === 'panitia'
+            ? 'bg-purple-100 text-purple-800'
+            : (roleLower === 'peserta' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'));
 
         return `
           <tr class="hover:bg-stone-50">
