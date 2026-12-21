@@ -901,7 +901,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
               <div>
                 <h2 class="font-extrabold text-pramuka-dark text-base">Daftar Akun Pengguna (Sheet: DATA USER)</h2>
-                <p class="text-xs text-stone-500">Klik ikon salin untuk menyalin Username & Password akun untuk dibagikan.</p>
+                <p class="text-xs text-stone-500">Klik ikon salin atau WhatsApp untuk membagikan tautan & kredensial akun.</p>
               </div>
               <input type="text" id="search-users" onkeyup="renderUsersTable()" placeholder="Cari username / role..."
                 class="px-3 py-1.5 border border-stone-300 rounded-lg text-xs outline-none" />
@@ -1182,8 +1182,8 @@
       peserta: [],
       daftarUlang: [],
       penilaian: [],
-      lombaList: [], // Array of { kelompok, nama }
-      regToPesertaMap: {}, // Mapping Nomor Registrasi -> Nomor Peserta (A-001 / B-001)
+      lombaList: [],
+      regToPesertaMap: {},
       settings: {}
     };
     let CURRENT_USER = null;
@@ -1193,7 +1193,7 @@
     let excelBatchBuffer = [];
 
     // =========================================================
-    // GENERATOR PASSWORD OTOMATIS 6 KARAKTER (HURUF BESAR, KECIL, ANGKA, SIMBOL)
+    // GENERATOR PASSWORD OTOMATIS 6 KARAKTER
     // =========================================================
     function generateStrongPassword6() {
       const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -1257,17 +1257,47 @@
       }
     }
 
+    function buildAccountMessage(username, password) {
+      const appUrl = "https://aldiadiyo-dot.github.io/lt3-kwarcab-tangerang-2026/";
+      return `${appUrl}\nUsername : ${username}\nPassword : ${password}`;
+    }
+
     function copyAccountCredentials(username, password) {
-      const text = `Username: ${username}\nPassword: ${password}`;
+      const text = buildAccountMessage(username, password);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
           showToast(`Akun "${username}" berhasil disalin ke clipboard!`);
         }).catch(() => {
-          showToast(`Username: ${username} | Password: ${password}`);
+          showToast(`Username : ${username} | Password : ${password}`);
         });
       } else {
-        showToast(`Username: ${username} | Password: ${password}`);
+        showToast(`Username : ${username} | Password : ${password}`);
       }
+    }
+
+    function normalizeWaPhone(rawPhone) {
+      let digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      if (digits.startsWith('8')) digits = '62' + digits;
+      return digits;
+    }
+
+    function sendAccountToWhatsApp(username, password) {
+      const message = buildAccountMessage(username, password);
+      const inputPhone = prompt(
+        `Kirim akun "${username}" ke WhatsApp.\nMasukkan nomor WA tujuan (contoh: 082298482886 atau 6282298482886), atau kosongkan untuk memilih kontak di WhatsApp:`,
+        ""
+      );
+      if (inputPhone === null) return;
+
+      const phone = normalizeWaPhone(inputPhone);
+      const encodedMsg = encodeURIComponent(message);
+      const waUrl = phone
+        ? `https://wa.me/${phone}?text=${encodedMsg}`
+        : `https://wa.me/?text=${encodedMsg}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
     // =========================================================
@@ -1469,7 +1499,7 @@
           APP_DATA.peserta = res.peserta || [];
           APP_DATA.daftarUlang = res.daftarUlang || [];
           APP_DATA.penilaian = res.penilaian || [];
-          
+
           let cachedSettings = {};
           try {
             const rawCache = localStorage.getItem('lt3_settings_cache');
@@ -2221,7 +2251,6 @@
       }
     });
 
-    // DOWNLOAD TEMPLATE EXCEL
     function downloadTemplateExcel() {
       const sampleLomba = APP_DATA.lombaList.length > 0 ? APP_DATA.lombaList[0].nama : "Pionering";
       const sampleData = [
@@ -2234,7 +2263,6 @@
       XLSX.writeFile(wb, "Template_Impor_Penilaian_LT3_2026.xlsx");
     }
 
-    // BACA FILE EXCEL YANG DIUNGGAH
     function handleExcelUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -2613,7 +2641,6 @@
       document.getElementById('stat-belum-hadir').textContent = Math.max(0, totalP - totalDU);
       document.getElementById('stat-total-nilai').textContent = APP_DATA.penilaian.length;
 
-      // Log terbaru dashboard
       const dashTbody = document.getElementById('dashboard-du-tbody');
       const recentDU = [...APP_DATA.daftarUlang].reverse().slice(0, 8);
       dashTbody.innerHTML = recentDU.length ? recentDU.map(d => {
@@ -2629,7 +2656,6 @@
         `;
       }).join('') : `<tr><td colspan="5" class="p-4 text-center text-stone-400">Belum ada peserta daftar ulang</td></tr>`;
 
-      // Datalist Peserta pada Form Penilaian & Form Data User
       const pesertaOptionsHtml = APP_DATA.peserta.map(p => {
         const regNo = String(p['Nomor Peserta']).trim();
         const assignedNo = getDisplayNoPesertaForReg(regNo);
@@ -2644,7 +2670,6 @@
       const userPesertaDl = document.getElementById('list-user-peserta-options');
       if (userPesertaDl) userPesertaDl.innerHTML = pesertaOptionsHtml;
 
-      // Populate Dropdown Mata Lomba pada Form Penilaian
       const selectLomba = document.getElementById('nilai-nama-lomba');
       const currentSelectedLomba = selectLomba.value;
       let lombaOptionsHtml = `<option value="">-- Pilih Mata Lomba --</option>`;
@@ -2663,7 +2688,6 @@
         selectLomba.value = currentSelectedLomba;
       }
 
-      // Populate Filter Lomba pada Laporan
       const filterSelect = document.getElementById('filter-laporan-lomba');
       const currentVal = filterSelect.value;
       const allLombaSet = new Set([
@@ -2842,6 +2866,9 @@
             ? 'bg-purple-100 text-purple-800'
             : (roleLower === 'peserta' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'));
 
+        const safeNama = String(u['Nama']).replace(/'/g, "\\'");
+        const safePass = String(u['Password']).replace(/'/g, "\\'");
+
         return `
           <tr class="hover:bg-stone-50">
             <td class="p-3 font-bold">${u['Nomor']}</td>
@@ -2853,8 +2880,11 @@
               </span>
             </td>
             <td class="p-3 text-center space-x-1 whitespace-nowrap">
-              <button onclick="copyAccountCredentials('${String(u['Nama']).replace(/'/g, "\\'")}', '${String(u['Password']).replace(/'/g, "\\'")}')" class="px-2 py-1 bg-emerald-100 text-emerald-800 rounded hover:bg-emerald-200" title="Salin Akun">
+              <button onclick="copyAccountCredentials('${safeNama}', '${safePass}')" class="px-2 py-1 bg-emerald-100 text-emerald-800 rounded hover:bg-emerald-200" title="Salin Akun">
                 <i class="fa-solid fa-copy"></i>
+              </button>
+              <button onclick="sendAccountToWhatsApp('${safeNama}', '${safePass}')" class="px-2 py-1 bg-green-600 text-white rounded hover:bg-green-700" title="Kirim Akun ke WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
               </button>
               <button onclick="editUser('${u['Nomor']}')" class="px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200" title="Edit User">
                 <i class="fa-solid fa-pen"></i>
