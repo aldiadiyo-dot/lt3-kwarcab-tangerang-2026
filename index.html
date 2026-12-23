@@ -54,6 +54,7 @@
       body * {
         visibility: hidden;
       }
+      /* MODE CETAK KARTU ID UKURAN A6 (97mm x 140mm area efektif di dalam margin 4mm) */
       body:not(.printing-report) #modal-id-card {
         position: static !important;
         inset: auto !important;
@@ -121,6 +122,7 @@
         background-color: #fef3c7 !important;
         color: #78350f !important;
       }
+      /* UKURAN QR CODE TETAP DIPERTAHANKAN 116px x 116px (KOTAK 132px x 132px) */
       body:not(.printing-report) #card-qrcode-box {
         width: 132px !important;
         height: 132px !important;
@@ -147,6 +149,7 @@
         display: none !important;
       }
 
+      /* MODE CETAK LAPORAN (LANDSCAPE) */
       body.printing-report #report-print-area,
       body.printing-report #report-print-area * {
         visibility: visible !important;
@@ -190,7 +193,9 @@
 </head>
 <body class="bg-pramuka-light text-stone-800 font-sans min-h-screen flex flex-col">
 
-  <!-- KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT -->
+  <!-- ========================================================= -->
+  <!-- KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT                -->
+  <!-- ========================================================= -->
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzJx4DaA9IkWcF4nQrXxW6z08qKTju6yz7gZaFad2sbZq6BpAazxYwMRNphleOVBE5bIw/exec";
   </script>
@@ -207,7 +212,9 @@
     <div class="text-sm font-medium" id="toast-msg">Notifikasi</div>
   </div>
 
-  <!-- HALAMAN 1: LOGIN -->
+  <!-- ========================================================= -->
+  <!-- HALAMAN 1: LOGIN                                          -->
+  <!-- ========================================================= -->
   <section id="login-screen" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-pramuka-dark via-pramuka-primary to-amber-900">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-t-8 border-pramuka-gold">
       <div class="p-8 text-center bg-pramuka-light/60 border-b border-stone-200">
@@ -267,8 +274,11 @@
     </div>
   </section>
 
-  <!-- HALAMAN 2: MAIN APPLICATION SHELL -->
+  <!-- ========================================================= -->
+  <!-- HALAMAN 2: MAIN APPLICATION SHELL                         -->
+  <!-- ========================================================= -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
+    <!-- TOP HEADER -->
     <header class="bg-pramuka-dark text-white shadow-lg border-b-4 border-pramuka-gold sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -298,6 +308,7 @@
         </div>
       </div>
 
+      <!-- NAVIGATION BAR -->
       <nav class="bg-pramuka-primary/90 border-t border-stone-700 overflow-x-auto">
         <div class="max-w-7xl mx-auto px-4 flex space-x-1 py-1.5 text-xs font-bold whitespace-nowrap">
           <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn admin-panitia-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
@@ -328,9 +339,12 @@
       </nav>
     </header>
 
+    <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6">
 
-      <!-- TAB 1: DASHBOARD -->
+      <!-- ===================================================== -->
+      <!-- TAB 1: DASHBOARD (ADMIN & PANITIA)                    -->
+      <!-- ===================================================== -->
       <div id="tab-dashboard" class="tab-content space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-2xl shadow border-l-4 border-pramuka-primary flex items-center justify-between">
@@ -375,6 +389,7 @@
           </div>
         </div>
 
+        <!-- Akses Cepat & Log Kehadiran Terbaru -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white p-6 rounded-2xl shadow space-y-4">
             <h2 class="font-bold text-pramuka-dark border-b pb-2 flex items-center gap-2">
@@ -419,9 +434,12 @@
         </div>
       </div>
 
-      <!-- TAB 2: SCAN DAFTAR ULANG -->
+      <!-- ===================================================== -->
+      <!-- TAB 2: SCAN DAFTAR ULANG (KAMERA & QR SCANNER)        -->
+      <!-- ===================================================== -->
       <div id="tab-scan" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- KOLOM KIRI: SCANNER KAMERA & USB -->
           <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow space-y-5 border-t-4 border-pramuka-gold">
             <div class="flex items-center justify-between">
               <h2 class="font-extrabold text-pramuka-dark text-base flex items-center gap-2">
@@ -432,6 +450,7 @@
               </span>
             </div>
 
+            <!-- INPUT BARCODE / QR SCANNER EKSTERNAL / MANUAL -->
             <div class="bg-pramuka-light/70 p-4 rounded-xl border border-pramuka-khaki">
               <label class="block text-xs font-bold text-pramuka-dark uppercase mb-1.5">
                 <i class="fa-solid fa-keyboard mr-1"></i> Scanner USB / Input Nomor Peserta
@@ -446,6 +465,7 @@
               <p class="text-[11px] text-stone-500 mt-1.5">Arahkan kursor di kotak ini jika menggunakan alat scanner eksternal.</p>
             </div>
 
+            <!-- KAMERA LAPTOP / HP -->
             <div class="border border-stone-200 rounded-xl p-4 bg-stone-50 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-bold text-stone-700"><i class="fa-solid fa-camera mr-1 text-pramuka-primary"></i> Kamera Laptop / HP</span>
@@ -468,6 +488,7 @@
             </div>
           </div>
 
+          <!-- KOLOM KANAN: TABEL RIWAYAT DAFTAR ULANG -->
           <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-4">
               <div>
@@ -497,8 +518,12 @@
         </div>
       </div>
 
-      <!-- TAB 3: HALAMAN PENILAIAN -->
+      <!-- ===================================================== -->
+      <!-- TAB 3: HALAMAN PENILAIAN (ADMIN, JURI, PESERTA)       -->
+      <!-- ===================================================== -->
       <div id="tab-penilaian" class="tab-content hidden space-y-6">
+
+        <!-- BANNER KHUSUS ROLE PESERTA -->
         <div id="peserta-nilai-banner" class="hidden bg-gradient-to-r from-pramuka-dark via-pramuka-primary to-amber-900 text-white p-6 rounded-2xl shadow-lg border-b-4 border-pramuka-gold">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
@@ -517,7 +542,24 @@
           </div>
         </div>
 
+        <!-- BANNER KHUSUS ROLE JURI (MATA LOMBA TERKUNCI) -->
+        <div id="juri-lomba-banner" class="hidden bg-gradient-to-r from-blue-900 via-blue-800 to-pramuka-dark text-white px-5 py-3.5 rounded-2xl shadow border-l-4 border-amber-400 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Akun Juri — Mata Lomba Terkunci</p>
+              <h3 id="juri-banner-lomba-name" class="text-sm md:text-base font-extrabold text-white">-</h3>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold text-amber-200">
+            <i class="fa-solid fa-shield-halved mr-1"></i> Hanya Menampilkan Nilai Mata Lomba Ini
+          </span>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- FORM INPUT / EDIT PENILAIAN MANUAL (ADMIN & JURI) -->
           <div id="penilaian-input-col" class="lg:col-span-5 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-primary space-y-4">
             <div class="flex items-center justify-between border-b pb-2.5">
               <h2 id="form-penilaian-title" class="font-extrabold text-pramuka-dark text-base flex items-center gap-2">
@@ -526,11 +568,6 @@
               <button type="button" id="btn-batal-edit-nilai" onclick="resetFormPenilaian()" class="hidden px-2.5 py-1 bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold rounded-lg text-xs">
                 Batal Edit
               </button>
-            </div>
-
-            <div id="juri-tugas-info" class="hidden bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-3.5 py-2.5 text-xs font-bold flex items-center gap-2">
-              <i class="fa-solid fa-lock text-amber-600"></i>
-              <span>Tugas Juri Aktif: <span id="juri-tugas-nama" class="underline">-</span></span>
             </div>
 
             <form id="form-penilaian" class="space-y-4">
@@ -544,6 +581,7 @@
                 <datalist id="list-peserta-options"></datalist>
               </div>
 
+              <!-- Info Regu Otomatis Muncul -->
               <div class="grid grid-cols-2 gap-3 bg-pramuka-light/80 p-3 rounded-xl border border-pramuka-khaki">
                 <div>
                   <span class="block text-[10px] font-bold text-stone-500 uppercase">Nama Regu</span>
@@ -561,9 +599,12 @@
                   <button type="button" onclick="switchTab('lomba')" class="admin-only text-[11px] font-bold text-pramuka-gold hover:underline">
                     + Input / Edit Mata Lomba
                   </button>
+                  <span id="nilai-lomba-lock-badge" class="hidden text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                    <i class="fa-solid fa-lock mr-1"></i> Terkunci
+                  </span>
                 </div>
                 <select id="nilai-nama-lomba" required
-                  class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm font-semibold bg-white focus:ring-2 focus:ring-pramuka-gold outline-none disabled:bg-amber-50 disabled:text-pramuka-dark disabled:font-bold">
+                  class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm font-semibold bg-white focus:ring-2 focus:ring-pramuka-gold outline-none disabled:bg-stone-100 disabled:text-stone-700 disabled:cursor-not-allowed">
                   <option value="">-- Pilih Mata Lomba --</option>
                 </select>
               </div>
@@ -581,6 +622,7 @@
                 </div>
               </div>
 
+              <!-- TAMPILAN JUMLAH OTOMATIS -->
               <div class="bg-amber-50 border-2 border-pramuka-gold rounded-xl p-3.5 flex items-center justify-between">
                 <span class="text-xs font-extrabold uppercase text-pramuka-dark">Jumlah / Total Nilai:</span>
                 <span id="nilai-total-display" class="text-2xl font-black text-pramuka-gold">0</span>
@@ -592,7 +634,9 @@
             </form>
           </div>
 
+          <!-- IMPOR DARI EXCEL & DAFTAR NILAI -->
           <div id="penilaian-table-col" class="lg:col-span-7 space-y-6">
+            <!-- BOX IMPOR EXCEL (ADMIN & JURI) -->
             <div id="penilaian-excel-box" class="bg-white p-6 rounded-2xl shadow border-t-4 border-emerald-600 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -614,6 +658,7 @@
                 </button>
               </div>
 
+              <!-- PREVIEW EXCEL SEBELUM DISIMPAN -->
               <div id="excel-preview-box" class="hidden overflow-x-auto max-h-44 border rounded-xl">
                 <table class="w-full text-left text-xs">
                   <thead class="bg-emerald-700 text-white">
@@ -631,6 +676,7 @@
               </div>
             </div>
 
+            <!-- TABEL HASIL PENILAIAN TERKINI -->
             <div class="bg-white p-6 rounded-2xl shadow space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 id="tabel-penilaian-heading" class="font-bold text-pramuka-dark text-sm">Data Penilaian Tersimpan</h3>
@@ -658,7 +704,9 @@
         </div>
       </div>
 
-      <!-- TAB 4: MASTER DATA MATA LOMBA -->
+      <!-- ===================================================== -->
+      <!-- TAB BARU: MASTER DATA MATA LOMBA (INPUT & EDIT)       -->
+      <!-- ===================================================== -->
       <div id="tab-lomba" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-gold h-fit space-y-4">
@@ -729,9 +777,12 @@
         </div>
       </div>
 
-      <!-- TAB 5: DATA PESERTA -->
+      <!-- ===================================================== -->
+      <!-- TAB 4: DATA PESERTA & CETAK KARTU QR CODE (ADMIN & PANITIA) -->
+      <!-- ===================================================== -->
       <div id="tab-peserta" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- FORM TAMBAH / EDIT PESERTA -->
           <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-gold h-fit space-y-4">
             <h2 id="form-peserta-title" class="font-extrabold text-pramuka-dark text-base border-b pb-2">
               <i class="fa-solid fa-user-plus text-pramuka-gold mr-1"></i> Input Data Peserta
@@ -771,6 +822,7 @@
             </form>
           </div>
 
+          <!-- TABEL DATA PESERTA -->
           <div class="lg:col-span-8 bg-white p-6 rounded-2xl shadow space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
               <div>
@@ -802,7 +854,9 @@
         </div>
       </div>
 
-      <!-- TAB 6: DATA USER -->
+      <!-- ===================================================== -->
+      <!-- TAB 5: DATA USER (ADMIN, PANITIA, JURI & PESERTA)     -->
+      <!-- ===================================================== -->
       <div id="tab-users" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-primary h-fit space-y-4">
@@ -818,20 +872,21 @@
                 <select id="user-role" onchange="onUserRoleChange()" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-pramuka-gold outline-none">
                   <option value="Admin">Admin (Akses Semua Menu)</option>
                   <option value="Panitia">Panitia (Dashboard, Scan, Peserta & Laporan)</option>
-                  <option value="Juri">Juri (Hanya Akses Penilaian Mata Lomba Tugas)</option>
+                  <option value="Juri">Juri (Hanya Akses Penilaian)</option>
                   <option value="Peserta">Peserta (Hanya Akses Nilai Regunya)</option>
                 </select>
                 <p id="user-role-hint" class="text-[10px] text-stone-500 mt-1">Admin memiliki akses penuh ke seluruh fitur sistem.</p>
               </div>
 
               <!-- PILIHAN MATA LOMBA KHUSUS JURI -->
-              <div id="user-lomba-wrapper" class="hidden">
-                <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Tugas Mata Lomba (Khusus Juri) *</label>
-                <select id="user-mata-lomba"
-                  class="w-full px-3.5 py-2 border-2 border-amber-400 bg-amber-50 rounded-xl text-sm font-bold text-pramuka-dark focus:ring-2 focus:ring-pramuka-gold outline-none">
-                  <option value="">-- Pilih Mata Lomba untuk Juri --</option>
+              <div id="user-juri-lomba-wrap" class="hidden">
+                <label class="block text-xs font-bold text-blue-800 uppercase mb-1">
+                  <i class="fa-solid fa-trophy text-pramuka-gold mr-1"></i> Mata Lomba Khusus Juri *
+                </label>
+                <select id="user-mata-lomba" class="w-full px-3.5 py-2 border-2 border-blue-200 bg-blue-50/40 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
+                  <option value="">-- Pilih Mata Lomba --</option>
                 </select>
-                <p class="text-[10px] text-stone-500 mt-1">Juri ini hanya akan melihat dan menilai mata lomba yang dipilih.</p>
+                <p class="text-[10px] text-blue-700 mt-1">Saat Juri login, halaman penilaian otomatis dikunci hanya pada mata lomba ini.</p>
               </div>
 
               <div>
@@ -888,7 +943,7 @@
                     <th class="p-3">No</th>
                     <th class="p-3">Username / No. Peserta</th>
                     <th class="p-3">Password</th>
-                    <th class="p-3">Role & Tugas Lomba</th>
+                    <th class="p-3">Role / Mata Lomba</th>
                     <th class="p-3 text-center">Aksi</th>
                   </tr>
                 </thead>
@@ -899,7 +954,9 @@
         </div>
       </div>
 
-      <!-- TAB 7: LAPORAN HASIL & CETAK PDF -->
+      <!-- ===================================================== -->
+      <!-- TAB 6: LAPORAN HASIL & CETAK PDF (ADMIN & PANITIA)    -->
+      <!-- ===================================================== -->
       <div id="tab-laporan" class="tab-content hidden space-y-6">
         <div class="bg-white p-6 rounded-2xl shadow space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4">
@@ -908,17 +965,20 @@
               <p class="text-xs text-stone-500">Pilih kategori Regu Putra / Regu Putri serta jenis laporan (Rekap Kejuaraan, Rekap Per Kelompok Lomba, atau Mata Lomba).</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <!-- PILIHAN PUTRA / PUTRI -->
               <select id="filter-laporan-gender" onchange="renderLaporanTable()" class="px-3.5 py-2 border-2 border-pramuka-primary bg-pramuka-light/60 text-pramuka-dark rounded-xl text-xs font-extrabold outline-none">
                 <option value="PUTRA">Kategori: REGU PUTRA</option>
                 <option value="PUTRI">Kategori: REGU PUTRI</option>
               </select>
 
+              <!-- PILIHAN REKAP KEJUARAAN / REKAP PER KELOMPOK / MATA LOMBA -->
               <select id="filter-laporan-lomba" onchange="onFilterLaporanChange()" class="px-3.5 py-2 border border-stone-300 rounded-xl text-xs font-bold outline-none">
                 <option value="REKAP_REGU">Rekap Kejuaraan (Total Nilai Per Regu)</option>
                 <option value="REKAP_KELOMPOK">Rekap Per Kelompok Lomba</option>
                 <option value="ALL">Semua Mata Lomba (Rincian)</option>
               </select>
 
+              <!-- DROPDOWN PILIH KELOMPOK LOMBA (MUNCUL SAAT REKAP_KELOMPOK DIPILIH) -->
               <select id="filter-laporan-kelompok" onchange="renderLaporanTable()" class="hidden px-3.5 py-2 border-2 border-amber-500 bg-amber-50 text-amber-950 rounded-xl text-xs font-bold outline-none">
                 <option value="Kelompok 1 (Pengamalan Kode Kehormatan)">Kelompok 1 (Pengamalan Kode Kehormatan)</option>
                 <option value="Kelompok 2 (Pengetahuan dan Bela Negara)">Kelompok 2 (Pengetahuan dan Bela Negara)</option>
@@ -938,6 +998,7 @@
             </div>
           </div>
 
+          <!-- PREVIEW KOP & TABEL LAPORAN -->
           <div id="report-print-area" class="border border-stone-200 rounded-xl p-6 bg-stone-50/50 space-y-5">
             <div class="flex items-center justify-center gap-4 border-b-2 border-stone-800 pb-4 text-center">
               <img id="laporan-preview-logo" src="" alt="Logo Kegiatan" class="w-16 h-16 object-contain hidden shrink-0" />
@@ -961,6 +1022,7 @@
               </table>
             </div>
 
+            <!-- PREVIEW TANDA TANGAN -->
             <div class="grid grid-cols-2 gap-8 pt-6 text-center text-xs">
               <div>
                 <p class="mb-1">Mengetahui,</p>
@@ -979,7 +1041,9 @@
         </div>
       </div>
 
-      <!-- TAB 8: PENGATURAN LOGO & PENGESAHAN LAPORAN -->
+      <!-- ===================================================== -->
+      <!-- TAB 7: PENGATURAN LOGO & PENGESAHAN LAPORAN (ADMIN)   -->
+      <!-- ===================================================== -->
       <div id="tab-pengaturan" class="tab-content hidden max-w-3xl mx-auto">
         <div class="bg-white p-6 md:p-8 rounded-2xl shadow border-t-4 border-pramuka-gold space-y-6">
           <h2 class="font-extrabold text-pramuka-dark text-lg border-b pb-3 flex items-center gap-2">
@@ -987,6 +1051,7 @@
           </h2>
 
           <form id="form-pengaturan" class="space-y-5">
+            <!-- UPLOAD LOGO -->
             <div class="bg-pramuka-light/60 p-4 rounded-xl border border-pramuka-khaki flex flex-col sm:flex-row items-center gap-5">
               <div class="w-24 h-24 rounded-xl bg-white border-2 border-dashed border-stone-300 flex items-center justify-center overflow-hidden shrink-0">
                 <img id="setting-logo-preview" src="" alt="Preview Logo" class="w-full h-full object-contain hidden p-1" />
@@ -1000,6 +1065,7 @@
               </div>
             </div>
 
+            <!-- TEMPAT & TANGGAL PENGESAHAN LAPORAN -->
             <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-1.5">
               <label for="set-tempat-tanggal" class="block text-xs font-bold uppercase text-pramuka-dark">
                 <i class="fa-solid fa-calendar-day text-pramuka-gold mr-1"></i> Tempat & Tanggal Pengesahan Laporan
@@ -1050,9 +1116,12 @@
     </main>
   </div>
 
-  <!-- MODAL KARTU REGISTRASI & KARTU PESERTA (UKURAN A6) -->
+  <!-- ========================================================= -->
+  <!-- MODAL POPUP: KARTU REGISTRASI & KARTU PESERTA (UKURAN A6) -->
+  <!-- ========================================================= -->
   <div id="modal-id-card" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 backdrop-blur-xs overflow-y-auto">
     <div id="id-card-wrapper" class="bg-white rounded-2xl shadow-2xl w-[366px] max-w-full overflow-hidden border-[3px] border-pramuka-gold animate-bounce-once my-auto">
+      <!-- AREA CETAK A6 PORTRAIT (105mm x 148mm) DENGAN UKURAN QR CODE TETAP 116px -->
       <div id="print-area" class="bg-gradient-to-b from-pramuka-dark via-pramuka-primary to-stone-800 text-white px-4 py-3.5 text-center relative flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-center gap-2 mb-2 border-b border-amber-500/40 pb-2">
@@ -1090,6 +1159,7 @@
             </div>
           </div>
 
+          <!-- QR CODE RENDER (UKURAN TETAP 116px x 116px) -->
           <div class="pt-1.5 flex flex-col items-center justify-center">
             <div id="card-qrcode-box" class="w-[132px] h-[132px] p-2 bg-white border border-stone-200 rounded-xl flex items-center justify-center shrink-0"></div>
           </div>
@@ -1109,7 +1179,9 @@
     </div>
   </div>
 
-  <!-- MODAL KIRIM AKUN KE WHATSAPP -->
+  <!-- ========================================================= -->
+  <!-- MODAL POPUP: KIRIM AKUN KE WHATSAPP                       -->
+  <!-- ========================================================= -->
   <div id="modal-wa-share" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-t-4 border-green-600">
       <div class="p-4 bg-green-50 border-b border-green-100 flex items-center justify-between">
@@ -1151,8 +1223,11 @@
     </div>
   </div>
 
-  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
   <script>
+    // DAFTAR KELOMPOK LOMBA RESMI LT III
     const KELOMPOK_LOMBA_OPTIONS = [
       "Kelompok 1 (Pengamalan Kode Kehormatan)",
       "Kelompok 2 (Pengetahuan dan Bela Negara)",
@@ -1162,6 +1237,7 @@
       "Kelompok 6 (Mental, Seni dan Budaya)"
     ];
 
+    // DAFTAR MATA LOMBA BAWAAN DENGAN KELOMPOKNYA
     const DEFAULT_LOMBA_LIST = [
       { kelompok: "Kelompok 1 (Pengamalan Kode Kehormatan)", nama: "Pengamalan Kode Kehormatan & Ibadah" },
       { kelompok: "Kelompok 2 (Pengetahuan dan Bela Negara)", nama: "Pengetahuan Umum & Kepramukaan (PUPK)" },
@@ -1175,14 +1251,15 @@
       { kelompok: "Kelompok 6 (Mental, Seni dan Budaya)", nama: "Pentas Seni Budaya" }
     ];
 
+    // STATE GLOBAL APLIKASI
     let APP_DATA = {
       users: [],
       peserta: [],
       daftarUlang: [],
       penilaian: [],
       lombaList: [],
-      regToPesertaMap: {},
       juriLombaMap: {},
+      regToPesertaMap: {},
       settings: {}
     };
     let CURRENT_USER = null;
@@ -1192,45 +1269,102 @@
     let excelBatchBuffer = [];
     let WA_SHARE_STATE = { username: '', password: '' };
 
-    function generateStrongPassword6() {
-      const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-      const lower = "abcdefghijkmnopqrstuvwxyz";
-      const numbers = "23456789";
-      const symbols = "!@#*&?";
-      const allChars = upper + lower + numbers + symbols;
-      const pick = (str) => str[Math.floor(Math.random() * str.length)];
-      const chars = [pick(upper), pick(lower), pick(numbers), pick(symbols), pick(allChars), pick(allChars)];
-      for (let i = chars.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [chars[i], chars[j]] = [chars[j], chars[i]];
+    // =========================================================
+    // HELPER: MATA LOMBA KHUSUS JURI
+    // =========================================================
+    function getJuriMataLombaByName(namaUser) {
+      const key = String(namaUser || '').trim().toLowerCase();
+      if (!key) return '';
+      if (APP_DATA.juriLombaMap && APP_DATA.juriLombaMap[key]) {
+        return String(APP_DATA.juriLombaMap[key]).trim();
       }
-      return chars.join('');
+      const userRow = APP_DATA.users.find(u => String(u['Nama'] || '').trim().toLowerCase() === key);
+      if (userRow && userRow['Mata Lomba']) {
+        return String(userRow['Mata Lomba']).trim();
+      }
+      return '';
     }
 
-    function fillGeneratedPassword() {
-      const passInput = document.getElementById('user-password');
-      if (passInput) passInput.value = generateStrongPassword6();
+    function applyJuriLombaLockUI() {
+      const selectLomba = document.getElementById('nilai-nama-lomba');
+      const lockBadge = document.getElementById('nilai-lomba-lock-badge');
+      const juriBanner = document.getElementById('juri-lomba-banner');
+      const juriBannerName = document.getElementById('juri-banner-lomba-name');
+      if (!selectLomba) return;
+
+      const isJuri = CURRENT_USER && String(CURRENT_USER.role || '').toLowerCase() === 'juri';
+      const lockedLomba = isJuri ? String(CURRENT_USER.mataLomba || '').trim() : '';
+
+      if (isJuri && lockedLomba) {
+        if (![...selectLomba.options].some(o => o.value === lockedLomba)) {
+          const opt = document.createElement('option');
+          opt.value = lockedLomba;
+          opt.textContent = lockedLomba;
+          selectLomba.appendChild(opt);
+        }
+        selectLomba.value = lockedLomba;
+        selectLomba.disabled = true;
+        if (lockBadge) lockBadge.classList.remove('hidden');
+        if (juriBanner) juriBanner.classList.remove('hidden');
+        if (juriBannerName) juriBannerName.textContent = lockedLomba;
+      } else {
+        selectLomba.disabled = false;
+        if (lockBadge) lockBadge.classList.add('hidden');
+        if (juriBanner) juriBanner.classList.add('hidden');
+      }
     }
 
-    function getAssignedLombaForJuri(username) {
-      const key = String(username || '').trim().toLowerCase();
-      return (APP_DATA.juriLombaMap && APP_DATA.juriLombaMap[key]) || '';
-    }
-
-    async function saveJuriLombaMapToServer() {
-      localStorage.setItem('lt3_juri_lomba_map', JSON.stringify(APP_DATA.juriLombaMap));
-      APP_DATA.settings.juriLombaMap = JSON.stringify(APP_DATA.juriLombaMap);
+    async function persistJuriLombaMapToServer() {
+      const mapJson = JSON.stringify(APP_DATA.juriLombaMap || {});
+      APP_DATA.settings.juriLombaMap = mapJson;
+      localStorage.setItem('lt3_juri_lomba_map', mapJson);
       localStorage.setItem('lt3_settings_cache', JSON.stringify(APP_DATA.settings));
       try {
         await apiCall({
           action: 'saveSettings',
           settings: {
             ...APP_DATA.settings,
-            juriLombaMap: JSON.stringify(APP_DATA.juriLombaMap)
+            juriLombaMap: mapJson
           }
         });
       } catch (e) {
-        console.warn("Gagal sinkron juriLombaMap ke server:", e);
+        console.warn("Gagal sinkron map mata lomba juri ke server:", e);
+      }
+    }
+
+    // =========================================================
+    // GENERATOR PASSWORD OTOMATIS 6 KARAKTER
+    // =========================================================
+    function generateStrongPassword6() {
+      const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+      const lower = "abcdefghijkmnopqrstuvwxyz";
+      const numbers = "23456789";
+      const symbols = "!@#*&?";
+      const allChars = upper + lower + numbers + symbols;
+
+      const pick = (str) => str[Math.floor(Math.random() * str.length)];
+
+      const chars = [
+        pick(upper),
+        pick(lower),
+        pick(numbers),
+        pick(symbols),
+        pick(allChars),
+        pick(allChars)
+      ];
+
+      for (let i = chars.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [chars[i], chars[j]] = [chars[j], chars[i]];
+      }
+
+      return chars.join('');
+    }
+
+    function fillGeneratedPassword() {
+      const passInput = document.getElementById('user-password');
+      if (passInput) {
+        passInput.value = generateStrongPassword6();
       }
     }
 
@@ -1239,28 +1373,33 @@
       const labelEl = document.getElementById('user-nama-label');
       const inputEl = document.getElementById('user-nama');
       const hintEl = document.getElementById('user-role-hint');
-      const lombaWrapper = document.getElementById('user-lomba-wrapper');
+      const juriWrap = document.getElementById('user-juri-lomba-wrap');
+      const juriSelect = document.getElementById('user-mata-lomba');
 
       if (role === 'Peserta') {
         labelEl.textContent = 'Username (Nomor Peserta) *';
         inputEl.placeholder = 'Ketik / pilih Nomor Peserta (mis. A-001)...';
         hintEl.textContent = 'Peserta hanya dapat membuka menu Nilai Regunya sendiri.';
-        lombaWrapper.classList.add('hidden');
+        if (juriWrap) juriWrap.classList.add('hidden');
+        if (juriSelect) juriSelect.required = false;
       } else if (role === 'Panitia') {
         labelEl.textContent = 'Username Panitia *';
         inputEl.placeholder = 'Contoh: Panitia1 / Sekretariat...';
         hintEl.textContent = 'Panitia hanya dapat mengakses Dashboard, Scan Daftar Ulang, Data Peserta, dan Laporan & PDF.';
-        lombaWrapper.classList.add('hidden');
+        if (juriWrap) juriWrap.classList.add('hidden');
+        if (juriSelect) juriSelect.required = false;
       } else if (role === 'Juri') {
         labelEl.textContent = 'Username Juri *';
         inputEl.placeholder = 'Contoh: JuriPionering / Juri1...';
-        hintEl.textContent = 'Juri hanya dapat mengakses dan menilai mata lomba yang ditugaskan.';
-        lombaWrapper.classList.remove('hidden');
+        hintEl.textContent = 'Juri hanya dapat mengakses halaman Penilaian sesuai mata lomba yang dipilih.';
+        if (juriWrap) juriWrap.classList.remove('hidden');
+        if (juriSelect) juriSelect.required = true;
       } else {
         labelEl.textContent = 'Username Admin *';
         inputEl.placeholder = 'Contoh: Admin1 / PanitiaUtama...';
         hintEl.textContent = 'Admin memiliki akses penuh ke seluruh fitur dan laporan.';
-        lombaWrapper.classList.add('hidden');
+        if (juriWrap) juriWrap.classList.add('hidden');
+        if (juriSelect) juriSelect.required = false;
       }
 
       if (!document.getElementById('user-password').value.trim()) {
@@ -1299,9 +1438,11 @@
       document.getElementById('wa-modal-preview-user').textContent = `Username : ${username}`;
       document.getElementById('wa-modal-preview-pass').textContent = `Password : ${password}`;
       document.getElementById('wa-modal-phone').value = '';
+
       const modal = document.getElementById('modal-wa-share');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+
       setTimeout(() => document.getElementById('wa-modal-phone').focus(), 100);
     }
 
@@ -1317,7 +1458,11 @@
       const phone = normalizeWaPhone(inputPhone);
       const message = buildAccountMessage(WA_SHARE_STATE.username, WA_SHARE_STATE.password);
       const encodedMsg = encodeURIComponent(message);
-      const waUrl = phone ? `https://wa.me/${phone}?text=${encodedMsg}` : `https://wa.me/?text=${encodedMsg}`;
+
+      const waUrl = phone
+        ? `https://wa.me/${phone}?text=${encodedMsg}`
+        : `https://wa.me/?text=${encodedMsg}`;
+
       const link = document.createElement('a');
       link.href = waUrl;
       link.target = '_blank';
@@ -1325,9 +1470,13 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+
       closeWaShareModal();
     }
 
+    // =========================================================
+    // HELPER: KATEGORI PUTRA (GUDEP GANJIL) / PUTRI (GUDEP GENAP)
+    // =========================================================
     function getKategoriGudep(nomorGudep) {
       const str = String(nomorGudep || '').trim();
       const matches = str.match(/\d+/g);
@@ -1345,6 +1494,7 @@
       APP_DATA.daftarUlang.forEach(d => {
         const rawNo = String(d['Nomor Peserta'] || '').trim();
         const kat = getKategoriGudep(d['Nomor Gudep']);
+
         const matchAssigned = rawNo.match(/^([AB]-\d{3,})(?:\s*\((.+)\))?$/i);
         let assignedNo = '';
         let regNo = '';
@@ -1377,7 +1527,9 @@
         d._assignedNoPeserta = assignedNo;
         d._nomorRegistrasi = regNo || rawNo;
 
-        if (regNo) map[regNo.toLowerCase()] = assignedNo;
+        if (regNo) {
+          map[regNo.toLowerCase()] = assignedNo;
+        }
         map[assignedNo.toLowerCase()] = assignedNo;
       });
 
@@ -1387,6 +1539,7 @@
     function generateNextNomorPeserta(kategori) {
       const prefix = kategori === 'PUTRA' ? 'A' : 'B';
       let maxNum = 0;
+
       APP_DATA.daftarUlang.forEach(d => {
         const assigned = String(d._assignedNoPeserta || d['Nomor Peserta'] || '').trim().toUpperCase();
         if (assigned.startsWith(prefix + '-')) {
@@ -1394,14 +1547,17 @@
           if (!isNaN(numPart) && numPart > maxNum) maxNum = numPart;
         }
       });
+
       return `${prefix}-${String(maxNum + 1).padStart(3, '0')}`;
     }
 
     function findPesertaByAnyNumber(inputNo) {
       const key = String(inputNo || '').trim().toLowerCase();
       if (!key) return null;
+
       let found = APP_DATA.peserta.find(p => String(p['Nomor Peserta']).trim().toLowerCase() === key);
       if (found) return found;
+
       const duRecord = APP_DATA.daftarUlang.find(d =>
         String(d._assignedNoPeserta || '').toLowerCase() === key ||
         String(d['Nomor Peserta'] || '').toLowerCase() === key
@@ -1414,6 +1570,7 @@
         );
         if (found) return found;
       }
+
       return null;
     }
 
@@ -1434,18 +1591,29 @@
     function normalizeLombaList(rawList) {
       if (!Array.isArray(rawList)) return [];
       return rawList.map(item => {
-        if (typeof item === 'string') return { kelompok: KELOMPOK_LOMBA_OPTIONS[2], nama: item.trim() };
-        return { kelompok: item.kelompok || KELOMPOK_LOMBA_OPTIONS[2], nama: String(item.nama || '').trim() };
+        if (typeof item === 'string') {
+          return { kelompok: KELOMPOK_LOMBA_OPTIONS[2], nama: item.trim() };
+        }
+        return {
+          kelompok: item.kelompok || KELOMPOK_LOMBA_OPTIONS[2],
+          nama: String(item.nama || '').trim()
+        };
       }).filter(item => item.nama !== '');
     }
 
+    // =========================================================
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================
     window.addEventListener('DOMContentLoaded', async () => {
       fillGeneratedPassword();
       const savedUser = sessionStorage.getItem('lt3_user');
       await syncAllData(false);
+
       if (savedUser) {
-        const parsed = JSON.parse(savedUser);
-        CURRENT_USER = buildLoggedInUserProfile({ nama: parsed.namaRegu || parsed.nama, role: parsed.role });
+        CURRENT_USER = JSON.parse(savedUser);
+        if (String(CURRENT_USER.role || '').toLowerCase() === 'juri') {
+          CURRENT_USER.mataLomba = CURRENT_USER.mataLomba || getJuriMataLombaByName(CURRENT_USER.nama);
+        }
         enterAppShell();
       }
     });
@@ -1465,6 +1633,7 @@
       const toast = document.getElementById('toast');
       const icon = document.getElementById('toast-icon');
       const msgEl = document.getElementById('toast-msg');
+
       toast.className = "fixed top-5 right-5 z-50 transform transition-all duration-300 max-w-sm w-full shadow-xl rounded-xl p-4 text-white flex items-center gap-3 ";
       if (type === 'success') {
         toast.classList.add('bg-emerald-700');
@@ -1476,16 +1645,21 @@
         toast.classList.add('bg-red-700');
         icon.className = 'fa-solid fa-circle-xmark text-xl';
       }
+
       msgEl.textContent = msg;
       toast.classList.remove('hidden');
       setTimeout(() => toast.classList.add('hidden'), 3800);
     }
 
+    // =========================================================
+    // KOMUNIKASI API GOOGLE APPS SCRIPT
+    // =========================================================
     async function apiCall(payload) {
       if (API_URL.includes("GANTI_DENGAN_ID")) {
         showToast("Harap masukkan URL Web App Apps Script pada variabel API_URL di kode HTML!", "error");
         throw new Error("API_URL belum dikonfigurasi");
       }
+
       const response = await fetch(API_URL, {
         method: 'POST',
         body: JSON.stringify(payload)
@@ -1522,11 +1696,37 @@
           };
           localStorage.setItem('lt3_settings_cache', JSON.stringify(APP_DATA.settings));
 
+          // Muat mapping mata lomba khusus Juri
+          let parsedJuriMap = {};
+          try {
+            if (APP_DATA.settings.juriLombaMap) {
+              parsedJuriMap = JSON.parse(APP_DATA.settings.juriLombaMap);
+            } else {
+              const localJuriMap = localStorage.getItem('lt3_juri_lomba_map');
+              if (localJuriMap) parsedJuriMap = JSON.parse(localJuriMap);
+            }
+          } catch (e) {}
+          APP_DATA.juriLombaMap = parsedJuriMap || {};
+
+          APP_DATA.users.forEach(u => {
+            if (String(u['Role'] || '').trim().toLowerCase() === 'juri' && u['Mata Lomba']) {
+              const k = String(u['Nama'] || '').trim().toLowerCase();
+              if (k) APP_DATA.juriLombaMap[k] = String(u['Mata Lomba']).trim();
+            }
+          });
+
+          if (CURRENT_USER && String(CURRENT_USER.role || '').toLowerCase() === 'juri') {
+            CURRENT_USER.mataLomba = getJuriMataLombaByName(CURRENT_USER.nama) || CURRENT_USER.mataLomba || '';
+            sessionStorage.setItem('lt3_user', JSON.stringify(CURRENT_USER));
+          }
+
           rebuildRegistrationMappings();
 
           let savedLomba = [];
           if (APP_DATA.settings.daftarMataLomba) {
-            try { savedLomba = normalizeLombaList(JSON.parse(APP_DATA.settings.daftarMataLomba)); } catch (e) {}
+            try {
+              savedLomba = normalizeLombaList(JSON.parse(APP_DATA.settings.daftarMataLomba));
+            } catch (e) {}
           }
           if (!Array.isArray(savedLomba) || savedLomba.length === 0) {
             const localCache = localStorage.getItem('lt3_mata_lomba_v2');
@@ -1539,20 +1739,6 @@
             }
           });
           APP_DATA.lombaList = savedLomba;
-
-          // MUAT MAPPING JURI -> MATA LOMBA
-          if (APP_DATA.settings.juriLombaMap) {
-            try { APP_DATA.juriLombaMap = JSON.parse(APP_DATA.settings.juriLombaMap); } catch (e) { APP_DATA.juriLombaMap = {}; }
-          } else {
-            try {
-              const localJuriMap = localStorage.getItem('lt3_juri_lomba_map');
-              APP_DATA.juriLombaMap = localJuriMap ? JSON.parse(localJuriMap) : {};
-            } catch (e) { APP_DATA.juriLombaMap = {}; }
-          }
-
-          if (CURRENT_USER && String(CURRENT_USER.role).toLowerCase() === 'juri') {
-            CURRENT_USER.assignedLomba = getAssignedLombaForJuri(CURRENT_USER.nama);
-          }
 
           applySettingsToUI();
           refreshAllViews();
@@ -1567,6 +1753,9 @@
       }
     }
 
+    // =========================================================
+    // SISTEM LOGIN & LOGOUT (ADMIN, PANITIA, JURI, PESERTA)
+    // =========================================================
     function togglePassVisibility() {
       const inp = document.getElementById('login-password');
       const eye = document.getElementById('eye-icon');
@@ -1605,10 +1794,18 @@
         };
       }
 
+      if (normalizedRole === 'Juri') {
+        const mataLombaJuri = String(rawUserObj.mataLomba || rawUserObj['Mata Lomba'] || getJuriMataLombaByName(namaRaw) || '').trim();
+        return {
+          nama: namaRaw,
+          role: 'Juri',
+          mataLomba: mataLombaJuri
+        };
+      }
+
       return {
         nama: namaRaw,
-        role: normalizedRole,
-        assignedLomba: normalizedRole === 'Juri' ? getAssignedLombaForJuri(namaRaw) : ''
+        role: normalizedRole
       };
     }
 
@@ -1652,23 +1849,29 @@
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
 
-      document.getElementById('user-display-name').textContent = CURRENT_USER.nama;
-      document.getElementById('user-display-role').textContent = CURRENT_USER.role;
-
       const roleLower = String(CURRENT_USER.role || '').toLowerCase();
       const isAdmin = roleLower === 'admin';
       const isPanitia = roleLower === 'panitia';
-      const isPeserta = roleLower === 'peserta';
       const isJuri = roleLower === 'juri';
+      const isPeserta = roleLower === 'peserta';
 
-      document.querySelectorAll('.admin-only').forEach(el => { el.style.display = isAdmin ? '' : 'none'; });
-      document.querySelectorAll('.admin-panitia-only').forEach(el => { el.style.display = (isAdmin || isPanitia) ? '' : 'none'; });
-      document.querySelectorAll('.hide-for-panitia').forEach(el => { el.style.display = isPanitia ? 'none' : ''; });
+      document.getElementById('user-display-name').textContent = CURRENT_USER.nama;
+      document.getElementById('user-display-role').textContent = (isJuri && CURRENT_USER.mataLomba)
+        ? `Juri • ${CURRENT_USER.mataLomba}`
+        : CURRENT_USER.role;
+
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.style.display = isAdmin ? '' : 'none';
+      });
+      document.querySelectorAll('.admin-panitia-only').forEach(el => {
+        el.style.display = (isAdmin || isPanitia) ? '' : 'none';
+      });
+      document.querySelectorAll('.hide-for-panitia').forEach(el => {
+        el.style.display = isPanitia ? 'none' : '';
+      });
 
       const navLabel = document.getElementById('nav-penilaian-label');
       const bannerPeserta = document.getElementById('peserta-nilai-banner');
-      const juriInfoBox = document.getElementById('juri-tugas-info');
-      const juriInfoNama = document.getElementById('juri-tugas-nama');
       const inputCol = document.getElementById('penilaian-input-col');
       const excelBox = document.getElementById('penilaian-excel-box');
       const tableCol = document.getElementById('penilaian-table-col');
@@ -1680,7 +1883,6 @@
       if (isPeserta) {
         navLabel.textContent = 'Nilai Regu Saya';
         bannerPeserta.classList.remove('hidden');
-        juriInfoBox.classList.add('hidden');
         inputCol.classList.add('hidden');
         excelBox.classList.add('hidden');
         thJuri1.classList.add('hidden');
@@ -1689,23 +1891,9 @@
         tableCol.classList.remove('lg:col-span-7');
         tableCol.classList.add('lg:col-span-12');
         tabelHeading.textContent = `Rincian Perolehan Nilai - ${CURRENT_USER.namaRegu}`;
-      } else if (isJuri && CURRENT_USER.assignedLomba) {
-        navLabel.textContent = 'Penilaian';
-        bannerPeserta.classList.add('hidden');
-        juriInfoBox.classList.remove('hidden');
-        juriInfoNama.textContent = CURRENT_USER.assignedLomba;
-        inputCol.classList.remove('hidden');
-        excelBox.classList.remove('hidden');
-        thJuri1.classList.remove('hidden');
-        thJuri2.classList.remove('hidden');
-        thAksi.classList.remove('hidden');
-        tableCol.classList.remove('lg:col-span-12');
-        tableCol.classList.add('lg:col-span-7');
-        tabelHeading.textContent = `Data Penilaian - ${CURRENT_USER.assignedLomba}`;
       } else {
         navLabel.textContent = 'Penilaian';
         bannerPeserta.classList.add('hidden');
-        juriInfoBox.classList.add('hidden');
         inputCol.classList.remove('hidden');
         excelBox.classList.remove('hidden');
         thJuri1.classList.remove('hidden');
@@ -1713,13 +1901,18 @@
         thAksi.classList.remove('hidden');
         tableCol.classList.remove('lg:col-span-12');
         tableCol.classList.add('lg:col-span-7');
-        tabelHeading.textContent = 'Data Penilaian Tersimpan';
+        tabelHeading.textContent = (isJuri && CURRENT_USER.mataLomba)
+          ? `Data Penilaian - ${CURRENT_USER.mataLomba}`
+          : 'Data Penilaian Tersimpan';
       }
 
       refreshAllViews();
 
-      if (isAdmin || isPanitia) switchTab('dashboard');
-      else switchTab('penilaian');
+      if (isAdmin || isPanitia) {
+        switchTab('dashboard');
+      } else {
+        switchTab('penilaian');
+      }
     }
 
     function logout() {
@@ -1738,7 +1931,9 @@
 
       if (isPanitia) {
         const panitiaTabs = ['dashboard', 'scan', 'peserta', 'laporan'];
-        if (!panitiaTabs.includes(tabName)) tabName = 'dashboard';
+        if (!panitiaTabs.includes(tabName)) {
+          tabName = 'dashboard';
+        }
       } else if (!isAdmin && tabName !== 'penilaian') {
         tabName = 'penilaian';
       }
@@ -1758,10 +1953,16 @@
         activeBtn.classList.add('bg-pramuka-gold', 'text-white', 'shadow');
       }
 
-      if (tabName === 'scan') setTimeout(() => document.getElementById('scan-input-code').focus(), 200);
-      else stopCameraScanner();
+      if (tabName === 'scan') {
+        setTimeout(() => document.getElementById('scan-input-code').focus(), 200);
+      } else {
+        stopCameraScanner();
+      }
     }
 
+    // =========================================================
+    // AUDIO BEEP & TEXT-TO-SPEECH (BAHASA INDONESIA)
+    // =========================================================
     function playBeep(type = 'success') {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1769,6 +1970,7 @@
         const gain = ctx.createGain();
         osc.connect(gain);
         gain.connect(ctx.destination);
+
         if (type === 'success') {
           osc.type = 'sine';
           osc.frequency.setValueAtTime(880, ctx.currentTime);
@@ -1797,6 +1999,9 @@
       }
     }
 
+    // =========================================================
+    // FITUR SCAN DAFTAR ULANG (KAMERA + QR SCANNER)
+    // =========================================================
     document.getElementById('form-manual-scan').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('scan-input-code');
@@ -1811,9 +2016,11 @@
       try {
         if (html5QrCode) await stopCameraScanner();
         html5QrCode = new Html5Qrcode("reader");
+
         document.getElementById('btn-start-cam').classList.add('hidden');
         document.getElementById('btn-switch-cam').classList.remove('hidden');
         document.getElementById('btn-stop-cam').classList.remove('hidden');
+
         await html5QrCode.start(
           { facingMode: currentFacingMode },
           { fps: 10, qrbox: { width: 220, height: 220 } },
@@ -1839,7 +2046,10 @@
 
     async function stopCameraScanner() {
       if (html5QrCode) {
-        try { await html5QrCode.stop(); html5QrCode.clear(); } catch (e) {}
+        try {
+          await html5QrCode.stop();
+          html5QrCode.clear();
+        } catch (e) {}
         html5QrCode = null;
       }
       resetCameraButtons();
@@ -1854,6 +2064,7 @@
     async function processScannedCode(rawCode) {
       const code = String(rawCode).trim();
       showLoader(`Memverifikasi Nomor Registrasi: ${code}...`);
+
       try {
         const pesertaFound = findPesertaByAnyNumber(code);
         if (!pesertaFound) {
@@ -1864,14 +2075,17 @@
           document.getElementById('scan-input-code').focus();
           return;
         }
+
         const noRegistrasi = String(pesertaFound['Nomor Peserta']).trim();
         const kategori = getKategoriGudep(pesertaFound['Nomor Gudep']);
+
         const existingDU = APP_DATA.daftarUlang.find(d =>
           String(d._nomorRegistrasi || '').toLowerCase() === noRegistrasi.toLowerCase() ||
           String(d['Nomor Peserta'] || '').toLowerCase() === noRegistrasi.toLowerCase() ||
           (String(d['Nama Regu']).trim().toLowerCase() === String(pesertaFound['Nama Regu']).trim().toLowerCase() &&
            String(d['Nomor Gudep']).trim() === String(pesertaFound['Nomor Gudep']).trim())
         );
+
         if (existingDU) {
           hideLoader();
           playBeep('error');
@@ -1882,18 +2096,24 @@
           document.getElementById('scan-input-code').focus();
           return;
         }
+
         const generatedNoPeserta = generateNextNomorPeserta(kategori);
+
         const res = await apiCall({
           action: 'scanDaftarUlang',
           nomorPeserta: noRegistrasi,
           petugas: `${CURRENT_USER ? CURRENT_USER.nama : 'Panitia'} [${generatedNoPeserta}]`
         });
+
         hideLoader();
+
         if (res.status === 'success') {
           playBeep('success');
           const p = res.peserta || pesertaFound;
-          speakText(`Selamat datang, ${p['Nama Regu']}, dari Kwarran ${p['Nomor Kwarran']}, mendapatkan nomor peserta ${generatedNoPeserta}.`);
+          const kalimat = `Selamat datang, ${p['Nama Regu']}, dari Kwarran ${p['Nomor Kwarran']}, mendapatkan nomor peserta ${generatedNoPeserta}.`;
+          speakText(kalimat);
           showToast(`Berhasil! ${p['Nama Regu']} mendapatkan Nomor Peserta: ${generatedNoPeserta}`, 'success');
+
           APP_DATA.daftarUlang.push({
             'Timestamp': res.timestamp,
             'Nomor Peserta': generatedNoPeserta,
@@ -1907,13 +2127,16 @@
           });
           rebuildRegistrationMappings();
           refreshAllViews();
+
           openIdCardModal(p, res.timestamp, "TERDAFTAR ULANG", "PESERTA", generatedNoPeserta);
+
         } else if (res.status === 'duplicate') {
           playBeep('error');
           const assignedNo = getDisplayNoPesertaForReg(noRegistrasi) || generatedNoPeserta;
           speakText(`Perhatian! ${res.peserta['Nama Regu']} sudah melakukan daftar ulang sebelumnya.`);
           showToast(res.message, 'warning');
           openIdCardModal(res.peserta, res.waktuSebelumnya, "SUDAH DAFTAR ULANG SEBELUMNYA", "PESERTA", assignedNo);
+
         } else {
           playBeep('error');
           speakText("Nomor registrasi tidak ditemukan.");
@@ -1927,19 +2150,29 @@
       }
     }
 
+    // =========================================================
+    // KARTU REGISTRASI & KARTU PESERTA MODAL + QR CODE GENERATOR
+    // =========================================================
     function openIdCardModal(peserta, timestamp = null, badgeText = "KARTU REGISTRASI", cardType = "REGISTRASI", overrideNoPeserta = null) {
       const noRegistrasi = String(peserta['Nomor Peserta'] || '').trim();
       const assignedNo = overrideNoPeserta || getDisplayNoPesertaForReg(noRegistrasi);
       const kategori = getKategoriGudep(peserta['Nomor Gudep']);
+
       const isKartuPeserta = cardType === "PESERTA" && assignedNo;
       const primaryCode = isKartuPeserta ? assignedNo : noRegistrasi;
 
-      document.getElementById('card-header-subtitle').textContent = isKartuPeserta ? 'Tahun 2026 • Kartu Peserta Lomba' : 'Tahun 2026 • Kartu Registrasi';
-      document.getElementById('card-number-label').textContent = isKartuPeserta ? 'Nomor Peserta' : 'Nomor Registrasi';
+      document.getElementById('card-header-subtitle').textContent = isKartuPeserta
+        ? 'Tahun 2026 • Kartu Peserta Lomba'
+        : 'Tahun 2026 • Kartu Registrasi';
+      document.getElementById('card-number-label').textContent = isKartuPeserta
+        ? 'Nomor Peserta'
+        : 'Nomor Registrasi';
       document.getElementById('card-no-peserta').textContent = primaryCode;
 
       const statusBadgeEl = document.getElementById('card-status-badge');
-      if (statusBadgeEl) statusBadgeEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${badgeText}`;
+      if (statusBadgeEl) {
+        statusBadgeEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${badgeText}`;
+      }
 
       const subNoEl = document.getElementById('card-sub-no-info');
       if (isKartuPeserta) {
@@ -1956,7 +2189,9 @@
       document.getElementById('card-kategori-badge').textContent = `REGU ${kategori}`;
       document.getElementById('card-kwarran').textContent = peserta['Nomor Kwarran'] || '-';
       document.getElementById('card-gudep').textContent = peserta['Nomor Gudep'] || '-';
-      document.getElementById('card-timestamp').textContent = timestamp ? `Waktu Hadir: ${timestamp}` : 'Status: Siap Daftar Ulang';
+      document.getElementById('card-timestamp').textContent = timestamp
+        ? `Waktu Hadir: ${timestamp}`
+        : 'Status: Siap Daftar Ulang';
 
       const qrBox = document.getElementById('card-qrcode-box');
       qrBox.innerHTML = '';
@@ -1971,7 +2206,9 @@
       setTimeout(() => {
         const qrImg = qrBox.querySelector('img');
         const qrCanvas = qrBox.querySelector('canvas');
-        if (qrImg && qrCanvas) qrCanvas.style.display = 'none';
+        if (qrImg && qrCanvas) {
+          qrCanvas.style.display = 'none';
+        }
       }, 50);
 
       const modal = document.getElementById('modal-id-card');
@@ -1986,6 +2223,9 @@
       document.getElementById('scan-input-code').focus();
     }
 
+    // =========================================================
+    // MASTER DATA MATA LOMBA (KELOMPOK + MATA LOMBA)
+    // =========================================================
     document.getElementById('form-lomba').addEventListener('submit', async (e) => {
       e.preventDefault();
       const isEdit = document.getElementById('lomba-is-edit').value === 'true';
@@ -2003,6 +2243,7 @@
         }
         APP_DATA.lombaList.push({ kelompok: kelompokBaru, nama: namaBaru });
       }
+
       await persistLombaListToServer();
       resetFormLomba();
       refreshAllViews();
@@ -2042,7 +2283,10 @@
       try {
         await apiCall({
           action: 'saveSettings',
-          settings: { ...APP_DATA.settings, daftarMataLomba: JSON.stringify(APP_DATA.lombaList) }
+          settings: {
+            ...APP_DATA.settings,
+            daftarMataLomba: JSON.stringify(APP_DATA.lombaList)
+          }
         });
         showToast("Daftar mata lomba berhasil diperbarui!");
       } catch (e) {
@@ -2055,6 +2299,7 @@
     function renderLombaTable() {
       const tbody = document.getElementById('tbody-lomba');
       const filterKel = document.getElementById('filter-master-kelompok').value;
+
       const listWithIndex = APP_DATA.lombaList
         .map((item, idx) => ({ ...item, originalIndex: idx }))
         .filter(item => filterKel === 'ALL' || item.kelompok === filterKel);
@@ -2062,16 +2307,27 @@
       tbody.innerHTML = listWithIndex.length ? listWithIndex.map((item, idx) => `
         <tr class="hover:bg-stone-50">
           <td class="p-3 font-bold text-stone-500">${idx + 1}</td>
-          <td class="p-3"><span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-bold text-[11px]">${item.kelompok}</span></td>
+          <td class="p-3">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-bold text-[11px]">
+              ${item.kelompok}
+            </span>
+          </td>
           <td class="p-3 font-bold text-pramuka-dark">${item.nama}</td>
           <td class="p-3 text-center space-x-1">
-            <button onclick="editLomba(${item.originalIndex})" class="px-2.5 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200"><i class="fa-solid fa-pen"></i> Edit</button>
-            <button onclick="deleteLomba(${item.originalIndex})" class="px-2.5 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200"><i class="fa-solid fa-trash"></i></button>
+            <button onclick="editLomba(${item.originalIndex})" class="px-2.5 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200" title="Edit Mata Lomba">
+              <i class="fa-solid fa-pen"></i> Edit
+            </button>
+            <button onclick="deleteLomba(${item.originalIndex})" class="px-2.5 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200" title="Hapus Mata Lomba">
+              <i class="fa-solid fa-trash"></i>
+            </button>
           </td>
         </tr>
       `).join('') : `<tr><td colspan="4" class="p-6 text-center text-stone-400">Belum ada mata lomba pada kelompok ini</td></tr>`;
     }
 
+    // =========================================================
+    // PENILAIAN (INPUT MANUAL + EDIT BARIS + IMPOR EXCEL)
+    // =========================================================
     function calculateRoundedScore(rawJ1, rawJ2) {
       const s1 = String(rawJ1 ?? '').trim();
       const s2 = String(rawJ2 ?? '').trim();
@@ -2079,9 +2335,14 @@
       const hasJ2 = s2 !== '' && !isNaN(parseFloat(s2)) && parseFloat(s2) > 0;
       const v1 = parseFloat(s1) || 0;
       const v2 = parseFloat(s2) || 0;
-      if (hasJ1 && hasJ2) return Math.round((v1 + v2) / 2);
-      if (hasJ1) return Math.round(v1);
-      if (hasJ2) return Math.round(v2);
+
+      if (hasJ1 && hasJ2) {
+        return Math.round((v1 + v2) / 2);
+      } else if (hasJ1) {
+        return Math.round(v1);
+      } else if (hasJ2) {
+        return Math.round(v2);
+      }
       return 0;
     }
 
@@ -2103,7 +2364,8 @@
     function hitungTotalNilai() {
       const rawJ1 = document.getElementById('nilai-juri-1').value;
       const rawJ2 = document.getElementById('nilai-juri-2').value;
-      document.getElementById('nilai-total-display').textContent = calculateRoundedScore(rawJ1, rawJ2);
+      const total = calculateRoundedScore(rawJ1, rawJ2);
+      document.getElementById('nilai-total-display').textContent = total;
     }
 
     function editPenilaian(rowIndex) {
@@ -2111,8 +2373,9 @@
       if (!item) return;
 
       const isJuri = CURRENT_USER && String(CURRENT_USER.role || '').toLowerCase() === 'juri';
-      if (isJuri && CURRENT_USER.assignedLomba && String(item['Nama Lomba']).trim().toLowerCase() !== CURRENT_USER.assignedLomba.toLowerCase()) {
-        showToast("Anda hanya dapat mengedit nilai mata lomba tugas Anda!", "warning");
+      const lockedLomba = isJuri ? String(CURRENT_USER.mataLomba || '').trim() : '';
+      if (isJuri && lockedLomba && String(item['Nama Lomba'] || '').trim().toLowerCase() !== lockedLomba.toLowerCase()) {
+        showToast("Anda hanya dapat mengedit nilai untuk mata lomba Anda sendiri!", "warning");
         return;
       }
 
@@ -2125,7 +2388,7 @@
       }
 
       const selectLomba = document.getElementById('nilai-nama-lomba');
-      const namaLomba = String(item['Nama Lomba']).trim();
+      const namaLomba = (isJuri && lockedLomba) ? lockedLomba : String(item['Nama Lomba']).trim();
       if (![...selectLomba.options].some(o => o.value === namaLomba)) {
         const opt = document.createElement('option');
         opt.value = namaLomba;
@@ -2133,6 +2396,7 @@
         selectLomba.appendChild(opt);
       }
       selectLomba.value = namaLomba;
+      applyJuriLombaLockUI();
 
       document.getElementById('nilai-juri-1').value = item['Nilai Juri 1'];
       document.getElementById('nilai-juri-2').value = item['Nilai Juri 2'];
@@ -2153,10 +2417,7 @@
       document.getElementById('form-penilaian-title').innerHTML = `<i class="fa-solid fa-pen-ruler text-pramuka-gold"></i> Input Penilaian Lomba (Manual)`;
       document.getElementById('btn-batal-edit-nilai').classList.add('hidden');
       document.getElementById('btn-submit-nilai').innerHTML = `<i class="fa-solid fa-floppy-disk text-amber-400"></i> Simpan Nilai ke Spreadsheet`;
-
-      if (CURRENT_USER && String(CURRENT_USER.role || '').toLowerCase() === 'juri' && CURRENT_USER.assignedLomba) {
-        document.getElementById('nilai-nama-lomba').value = CURRENT_USER.assignedLomba;
-      }
+      applyJuriLombaLockUI();
     }
 
     document.getElementById('form-penilaian').addEventListener('submit', async (e) => {
@@ -2170,15 +2431,19 @@
       const kwarran = foundP ? foundP['Nomor Kwarran'] : (document.getElementById('nilai-kwarran').value.trim() || '-');
 
       const isJuri = CURRENT_USER && String(CURRENT_USER.role || '').toLowerCase() === 'juri';
-      const namaLomba = (isJuri && CURRENT_USER.assignedLomba)
-        ? CURRENT_USER.assignedLomba
-        : document.getElementById('nilai-nama-lomba').value.trim();
+      const lockedLomba = isJuri ? String(CURRENT_USER.mataLomba || '').trim() : '';
+      const namaLomba = lockedLomba || document.getElementById('nilai-nama-lomba').value.trim();
 
       const rawJ1 = document.getElementById('nilai-juri-1').value;
       const rawJ2 = document.getElementById('nilai-juri-2').value;
       const j1 = parseFloat(rawJ1) || 0;
       const j2 = parseFloat(rawJ2) || 0;
       const totalNilai = calculateRoundedScore(rawJ1, rawJ2);
+
+      if (!namaLomba) {
+        showToast("Nama Mata Lomba wajib dipilih!", "warning");
+        return;
+      }
 
       if (String(rawJ1).trim() === '' && String(rawJ2).trim() === '') {
         showToast("Harap isi minimal salah satu nilai juri!", "warning");
@@ -2187,20 +2452,24 @@
 
       showLoader(editRowIndex ? "Memperbarui data penilaian..." : "Menyimpan nilai ke Google Sheets...");
       try {
-        if (editRowIndex) await apiCall({ action: 'deletePenilaian', rowIndex: Number(editRowIndex) });
+        if (editRowIndex) {
+          await apiCall({ action: 'deletePenilaian', rowIndex: Number(editRowIndex) });
+        }
+
         const res = await apiCall({
           action: 'savePenilaian',
           data: {
             nomorPeserta: noPesertaToSave,
-            namaRegu,
+            namaRegu: namaRegu,
             nomorKwarran: kwarran,
-            namaLomba,
+            namaLomba: namaLomba,
             nilaiJuri1: j1,
             nilaiJuri2: j2,
-            totalNilai,
+            totalNilai: totalNilai,
             penginput: CURRENT_USER.nama
           }
         });
+
         if (res.status === 'success') {
           showToast(editRowIndex ? "Data penilaian berhasil diperbarui!" : res.message);
           resetFormPenilaian();
@@ -2217,9 +2486,8 @@
 
     function downloadTemplateExcel() {
       const isJuri = CURRENT_USER && String(CURRENT_USER.role || '').toLowerCase() === 'juri';
-      const sampleLomba = (isJuri && CURRENT_USER.assignedLomba)
-        ? CURRENT_USER.assignedLomba
-        : (APP_DATA.lombaList.length > 0 ? APP_DATA.lombaList[0].nama : "Pionering");
+      const lockedLomba = isJuri ? String(CURRENT_USER.mataLomba || '').trim() : '';
+      const sampleLomba = lockedLomba || (APP_DATA.lombaList.length > 0 ? APP_DATA.lombaList[0].nama : "Pionering");
       const sampleData = [
         { "Nomor Peserta": "A-001", "Nama Lomba": sampleLomba, "Nilai Juri 1": 85, "Nilai Juri 2": 88 },
         { "Nomor Peserta": "B-001", "Nama Lomba": sampleLomba, "Nilai Juri 1": 90, "Nilai Juri 2": 87 }
@@ -2233,8 +2501,9 @@
     function handleExcelUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
+
       const isJuri = CURRENT_USER && String(CURRENT_USER.role || '').toLowerCase() === 'juri';
-      const juriLomba = isJuri ? (CURRENT_USER.assignedLomba || getAssignedLombaForJuri(CURRENT_USER.nama)) : '';
+      const lockedLomba = isJuri ? String(CURRENT_USER.mataLomba || '').trim() : '';
 
       const reader = new FileReader();
       reader.onload = function (e) {
@@ -2244,26 +2513,23 @@
         const jsonRows = XLSX.utils.sheet_to_json(firstSheet);
 
         excelBatchBuffer = [];
-        let skippedCount = 0;
         const previewTbody = document.getElementById('excel-preview-tbody');
         previewTbody.innerHTML = '';
 
         jsonRows.forEach(row => {
           const no = row['Nomor Peserta'] || row['nomor_peserta'] || row['No Peserta'] || '';
-          const lomba = row['Nama Lomba'] || row['nama_lomba'] || row['Lomba'] || '';
+          const lombaRaw = row['Nama Lomba'] || row['nama_lomba'] || row['Lomba'] || '';
+          const lomba = lockedLomba || lombaRaw;
           const rawJ1 = row['Nilai Juri 1'] ?? row['Juri 1'] ?? '';
           const rawJ2 = row['Nilai Juri 2'] ?? row['Juri 2'] ?? '';
           const j1 = parseFloat(rawJ1) || 0;
           const j2 = parseFloat(rawJ2) || 0;
 
           if (String(no).trim() !== '' && String(lomba).trim() !== '') {
-            if (isJuri && juriLomba && String(lomba).trim().toLowerCase() !== juriLomba.toLowerCase()) {
-              skippedCount++;
-              return;
-            }
             const foundPeserta = findPesertaByAnyNumber(no);
             const namaRegu = foundPeserta ? foundPeserta['Nama Regu'] : '(Tidak terdaftar)';
             const total = calculateRoundedScore(rawJ1, rawJ2);
+
             excelBatchBuffer.push({
               nomorPeserta: String(no).trim(),
               namaLomba: String(lomba).trim(),
@@ -2271,6 +2537,7 @@
               nilaiJuri2: j2,
               totalNilai: total
             });
+
             previewTbody.innerHTML += `
               <tr>
                 <td class="p-2 font-bold">${no}</td>
@@ -2284,17 +2551,13 @@
           }
         });
 
-        if (skippedCount > 0) {
-          showToast(`${skippedCount} baris diabaikan karena bukan mata lomba tugas Anda (${juriLomba}).`, "warning");
-        }
-
         if (excelBatchBuffer.length > 0) {
           document.getElementById('excel-row-count').textContent = excelBatchBuffer.length;
           document.getElementById('btn-save-excel-batch').classList.remove('hidden');
           document.getElementById('excel-preview-box').classList.remove('hidden');
           showToast(`${excelBatchBuffer.length} baris nilai siap disimpan!`);
         } else {
-          showToast("Tidak ada baris nilai yang sesuai untuk diimpor!", "error");
+          showToast("Format kolom Excel tidak sesuai template!", "error");
         }
       };
       reader.readAsArrayBuffer(file);
@@ -2309,6 +2572,7 @@
           rows: excelBatchBuffer,
           penginput: CURRENT_USER.nama
         });
+
         if (res.status === 'success') {
           showToast(res.message);
           excelBatchBuffer = [];
@@ -2340,6 +2604,9 @@
       }
     }
 
+    // =========================================================
+    // CRUD DATA PESERTA
+    // =========================================================
     document.getElementById('form-peserta').addEventListener('submit', async (e) => {
       e.preventDefault();
       const isEdit = document.getElementById('peserta-is-edit').value === 'true';
@@ -2350,6 +2617,7 @@
         nomorGudep: document.getElementById('peserta-gudep').value.trim(),
         namaRegu: document.getElementById('peserta-regu').value.trim()
       };
+
       showLoader("Menyimpan data peserta...");
       try {
         const res = await apiCall({ action: 'savePeserta', data });
@@ -2398,20 +2666,24 @@
       }
     }
 
+    // =========================================================
+    // CRUD DATA USER (ADMIN, PANITIA, JURI & PESERTA)
+    // =========================================================
     document.getElementById('form-user').addEventListener('submit', async (e) => {
       e.preventDefault();
       const isEdit = document.getElementById('user-is-edit').value === 'true';
       const namaInput = document.getElementById('user-nama').value.trim();
       const passwordInput = document.getElementById('user-password').value.trim();
       const roleInput = document.getElementById('user-role').value;
-      const mataLombaJuri = document.getElementById('user-mata-lomba').value.trim();
+      const mataLombaInput = roleInput === 'Juri' ? document.getElementById('user-mata-lomba').value.trim() : '';
 
       if (!namaInput || !passwordInput) {
         showToast("Username dan Password wajib diisi!", "warning");
         return;
       }
-      if (roleInput === 'Juri' && !mataLombaJuri) {
-        showToast("Pilih Tugas Mata Lomba untuk akun Juri ini!", "warning");
+
+      if (roleInput === 'Juri' && !mataLombaInput) {
+        showToast("Silakan pilih Mata Lomba Khusus untuk akun Juri!", "warning");
         return;
       }
 
@@ -2420,7 +2692,8 @@
         nomor: document.getElementById('user-nomor').value,
         nama: namaInput,
         password: passwordInput,
-        role: roleInput
+        role: roleInput,
+        mataLomba: mataLombaInput
       };
 
       showLoader("Menyimpan data user...");
@@ -2428,9 +2701,12 @@
         const res = await apiCall({ action: 'saveUser', data });
         if (res.status === 'success') {
           const userKey = namaInput.toLowerCase();
-          if (roleInput === 'Juri') APP_DATA.juriLombaMap[userKey] = mataLombaJuri;
-          else delete APP_DATA.juriLombaMap[userKey];
-          await saveJuriLombaMapToServer();
+          if (roleInput === 'Juri' && mataLombaInput) {
+            APP_DATA.juriLombaMap[userKey] = mataLombaInput;
+          } else {
+            delete APP_DATA.juriLombaMap[userKey];
+          }
+          await persistJuriLombaMapToServer();
 
           showToast(res.message);
           resetFormUser();
@@ -2455,12 +2731,22 @@
       const roleLower = roleRaw.toLowerCase();
       document.getElementById('user-role').value = roleLower === 'admin'
         ? 'Admin'
-        : (roleLower === 'panitia' ? 'Panitia' : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
+        : (roleLower === 'panitia'
+          ? 'Panitia'
+          : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
       onUserRoleChange();
 
-      const assigned = getAssignedLombaForJuri(u['Nama']);
-      const lombaSelect = document.getElementById('user-mata-lomba');
-      if (lombaSelect) lombaSelect.value = assigned;
+      const juriSelect = document.getElementById('user-mata-lomba');
+      if (roleLower === 'juri' && juriSelect) {
+        const assignedLomba = String(u['Mata Lomba'] || getJuriMataLombaByName(u['Nama']) || '').trim();
+        if (assignedLomba && ![...juriSelect.options].some(o => o.value === assignedLomba)) {
+          const opt = document.createElement('option');
+          opt.value = assignedLomba;
+          opt.textContent = assignedLomba;
+          juriSelect.appendChild(opt);
+        }
+        juriSelect.value = assignedLomba;
+      }
 
       document.getElementById('form-user-title').innerHTML = `<i class="fa-solid fa-pen text-amber-600 mr-1"></i> Edit User #${u['Nomor']}`;
     }
@@ -2469,6 +2755,8 @@
       document.getElementById('form-user').reset();
       document.getElementById('user-is-edit').value = 'false';
       document.getElementById('user-nomor').value = '';
+      const juriSelect = document.getElementById('user-mata-lomba');
+      if (juriSelect) juriSelect.value = '';
       document.getElementById('form-user-title').innerHTML = `<i class="fa-solid fa-user-gear text-pramuka-gold mr-1"></i> Input Data User`;
       onUserRoleChange();
       fillGeneratedPassword();
@@ -2476,10 +2764,15 @@
 
     async function deleteUser(nomor) {
       if (!confirm("Hapus user ini?")) return;
+      const targetUser = APP_DATA.users.find(item => String(item['Nomor']) === String(nomor));
       showLoader("Menghapus user...");
       try {
         const res = await apiCall({ action: 'deleteUser', nomor });
         if (res.status === 'success') {
+          if (targetUser && targetUser['Nama']) {
+            delete APP_DATA.juriLombaMap[String(targetUser['Nama']).trim().toLowerCase()];
+            await persistJuriLombaMapToServer();
+          }
           showToast("User dihapus");
           await syncAllData(false);
         }
@@ -2488,11 +2781,15 @@
       }
     }
 
+    // =========================================================
+    // PENGATURAN LOGO & PENGESAHAN LAPORAN
+    // =========================================================
     let tempLogoBase64 = "";
 
     function handleLogoUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
+
       const reader = new FileReader();
       reader.onload = function (e) {
         const img = new Image();
@@ -2500,11 +2797,17 @@
           const canvas = document.createElement('canvas');
           const maxDim = 200;
           let w = img.width, h = img.height;
-          if (w > h) { if (w > maxDim) { h *= maxDim / w; w = maxDim; } }
-          else { if (h > maxDim) { w *= maxDim / h; h = maxDim; } }
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          if (w > h) {
+            if (w > maxDim) { h *= maxDim / w; w = maxDim; }
+          } else {
+            if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
           tempLogoBase64 = canvas.toDataURL('image/png', 0.8);
+
           APP_DATA.settings.logo = tempLogoBase64;
           localStorage.setItem('lt3_settings_cache', JSON.stringify(APP_DATA.settings));
           applySettingsToUI();
@@ -2526,16 +2829,21 @@
         jabatanJuri: document.getElementById('set-jabatan-juri').value.trim(),
         namaJuri: document.getElementById('set-nama-juri').value.trim(),
         daftarMataLomba: JSON.stringify(APP_DATA.lombaList),
-        juriLombaMap: JSON.stringify(APP_DATA.juriLombaMap)
+        juriLombaMap: JSON.stringify(APP_DATA.juriLombaMap || {})
       };
+
       APP_DATA.settings = settingsPayload;
       localStorage.setItem('lt3_settings_cache', JSON.stringify(settingsPayload));
       applySettingsToUI();
+
       showLoader("Menyimpan pengaturan ke Google Sheets...");
       try {
         const res = await apiCall({ action: 'saveSettings', settings: settingsPayload });
-        if (res.status === 'success') showToast(res.message || "Pengaturan Logo & Tanda Tangan berhasil disimpan!");
-        else showToast(res.message || "Tersimpan di browser, periksa koneksi server.", "warning");
+        if (res.status === 'success') {
+          showToast(res.message || "Pengaturan Logo & Tanda Tangan berhasil disimpan!");
+        } else {
+          showToast(res.message || "Tersimpan di browser, periksa koneksi server.", "warning");
+        }
       } catch (err) {
         showToast("Pengaturan diterapkan di browser (gagal sinkron ke server).", "warning");
       } finally {
@@ -2546,29 +2854,41 @@
     function applySettingsToUI() {
       const s = APP_DATA.settings || {};
       const logo = s.logo || '';
+
       const logoIds = ['login-logo-img', 'header-logo-img', 'card-logo-img', 'laporan-preview-logo', 'setting-logo-preview'];
       logoIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) {
-          if (logo) { el.src = logo; el.classList.remove('hidden'); el.style.display = 'block'; }
-          else { el.removeAttribute('src'); el.classList.add('hidden'); el.style.display = ''; }
+          if (logo) {
+            el.src = logo;
+            el.classList.remove('hidden');
+            el.style.display = 'block';
+          } else {
+            el.removeAttribute('src');
+            el.classList.add('hidden');
+            el.style.display = '';
+          }
         }
       });
+
       if (logo) {
         document.getElementById('login-logo-icon')?.classList.add('hidden');
         document.getElementById('header-logo-icon')?.classList.add('hidden');
         document.getElementById('setting-logo-placeholder')?.classList.add('hidden');
       }
+
       const setTempatTanggalEl = document.getElementById('set-tempat-tanggal');
       const setJabatanKetuaEl = document.getElementById('set-jabatan-ketua');
       const setNamaKetuaEl = document.getElementById('set-nama-ketua');
       const setJabatanJuriEl = document.getElementById('set-jabatan-juri');
       const setNamaJuriEl = document.getElementById('set-nama-juri');
+
       if (setTempatTanggalEl) setTempatTanggalEl.value = s.tempatTanggal || 'Tangerang, Oktober 2026';
       if (setJabatanKetuaEl) setJabatanKetuaEl.value = s.jabatanKetua || 'Ketua Panitia Pelaksana';
       if (setNamaKetuaEl) setNamaKetuaEl.value = s.namaKetua || '';
       if (setJabatanJuriEl) setJabatanJuriEl.value = s.jabatanJuri || 'Koordinator Dewan Juri';
       if (setNamaJuriEl) setNamaJuriEl.value = s.namaJuri || '';
+
       document.getElementById('prev-tempat-tanggal').textContent = s.tempatTanggal || 'Tangerang, Oktober 2026';
       document.getElementById('prev-jabatan-ketua').textContent = s.jabatanKetua || 'Ketua Panitia Pelaksana';
       document.getElementById('prev-nama-ketua').textContent = s.namaKetua || '( .................................... )';
@@ -2576,10 +2896,14 @@
       document.getElementById('prev-nama-juri').textContent = s.namaJuri || '( .................................... )';
     }
 
+    // =========================================================
+    // RENDER SEMUA TABEL & STATISTIK
+    // =========================================================
     function refreshAllViews() {
       const totalP = APP_DATA.peserta.length;
       const totalDU = APP_DATA.daftarUlang.length;
-      let countPutra = 0, countPutri = 0;
+      let countPutra = 0;
+      let countPutri = 0;
       APP_DATA.peserta.forEach(p => {
         if (getKategoriGudep(p['Nomor Gudep']) === 'PUTRA') countPutra++;
         else countPutri++;
@@ -2610,7 +2934,9 @@
         const regNo = String(p['Nomor Peserta']).trim();
         const assignedNo = getDisplayNoPesertaForReg(regNo);
         const val = assignedNo || regNo;
-        const label = assignedNo ? `${assignedNo} (Reg: ${regNo}) - ${p['Nama Regu']} - ${p['Nomor Kwarran']}` : `${regNo} - ${p['Nama Regu']} - ${p['Nomor Kwarran']}`;
+        const label = assignedNo
+          ? `${assignedNo} (Reg: ${regNo}) - ${p['Nama Regu']} - ${p['Nomor Kwarran']}`
+          : `${regNo} - ${p['Nama Regu']} - ${p['Nomor Kwarran']}`;
         return `<option value="${val}">${label}</option>`;
       }).join('');
 
@@ -2618,47 +2944,35 @@
       const userPesertaDl = document.getElementById('list-user-peserta-options');
       if (userPesertaDl) userPesertaDl.innerHTML = pesertaOptionsHtml;
 
-      // Isi opsi Mata Lomba pada form Data User (khusus Juri)
-      const userLombaSelect = document.getElementById('user-mata-lomba');
-      if (userLombaSelect) {
-        const curUserLomba = userLombaSelect.value;
-        let optHtml = `<option value="">-- Pilih Mata Lomba untuk Juri --</option>`;
-        KELOMPOK_LOMBA_OPTIONS.forEach(kel => {
-          const itemsInKel = APP_DATA.lombaList.filter(l => l.kelompok === kel);
-          if (itemsInKel.length > 0) {
-            optHtml += `<optgroup label="${kel}">`;
-            itemsInKel.forEach(l => { optHtml += `<option value="${l.nama}">${l.nama}</option>`; });
-            optHtml += `</optgroup>`;
-          }
-        });
-        userLombaSelect.innerHTML = optHtml;
-        if (curUserLomba) userLombaSelect.value = curUserLomba;
-      }
-
-      // Isi & Batasi Dropdown Mata Lomba di halaman Penilaian
       const selectLomba = document.getElementById('nilai-nama-lomba');
+      const userMataLombaSelect = document.getElementById('user-mata-lomba');
       const currentSelectedLomba = selectLomba.value;
-      const isJuriLogged = CURRENT_USER && String(CURRENT_USER.role || '').toLowerCase() === 'juri';
-      const juriLomba = isJuriLogged ? (CURRENT_USER.assignedLomba || getAssignedLombaForJuri(CURRENT_USER.nama)) : '';
+      const currentUserMataLomba = userMataLombaSelect ? userMataLombaSelect.value : '';
 
-      if (isJuriLogged && juriLomba) {
-        selectLomba.innerHTML = `<option value="${juriLomba}">${juriLomba}</option>`;
-        selectLomba.value = juriLomba;
-        selectLomba.disabled = true;
-      } else {
-        selectLomba.disabled = false;
-        let lombaOptionsHtml = `<option value="">-- Pilih Mata Lomba --</option>`;
-        KELOMPOK_LOMBA_OPTIONS.forEach(kel => {
-          const itemsInKel = APP_DATA.lombaList.filter(l => l.kelompok === kel);
-          if (itemsInKel.length > 0) {
-            lombaOptionsHtml += `<optgroup label="${kel}">`;
-            itemsInKel.forEach(l => { lombaOptionsHtml += `<option value="${l.nama}">${l.nama}</option>`; });
-            lombaOptionsHtml += `</optgroup>`;
-          }
-        });
-        selectLomba.innerHTML = lombaOptionsHtml;
-        if (APP_DATA.lombaList.some(l => l.nama === currentSelectedLomba)) selectLomba.value = currentSelectedLomba;
+      let lombaOptionsHtml = `<option value="">-- Pilih Mata Lomba --</option>`;
+      KELOMPOK_LOMBA_OPTIONS.forEach(kel => {
+        const itemsInKel = APP_DATA.lombaList.filter(l => l.kelompok === kel);
+        if (itemsInKel.length > 0) {
+          lombaOptionsHtml += `<optgroup label="${kel}">`;
+          itemsInKel.forEach(l => {
+            lombaOptionsHtml += `<option value="${l.nama}">${l.nama}</option>`;
+          });
+          lombaOptionsHtml += `</optgroup>`;
+        }
+      });
+      selectLomba.innerHTML = lombaOptionsHtml;
+      if (APP_DATA.lombaList.some(l => l.nama === currentSelectedLomba)) {
+        selectLomba.value = currentSelectedLomba;
       }
+
+      if (userMataLombaSelect) {
+        userMataLombaSelect.innerHTML = lombaOptionsHtml;
+        if (APP_DATA.lombaList.some(l => l.nama === currentUserMataLomba)) {
+          userMataLombaSelect.value = currentUserMataLomba;
+        }
+      }
+
+      applyJuriLombaLockUI();
 
       const filterSelect = document.getElementById('filter-laporan-lomba');
       const currentVal = filterSelect.value;
@@ -2695,7 +3009,12 @@
         const kat = getKategoriGudep(d['Nomor Gudep']);
         const assignedNo = d._assignedNoPeserta || d['Nomor Peserta'];
         const regNo = d._nomorRegistrasi || '-';
-        const pObj = { 'Nomor Peserta': regNo, 'Nama Regu': d['Nama Regu'], 'Nomor Kwarran': d['Nomor Kwarran'], 'Nomor Gudep': d['Nomor Gudep'] };
+        const pObj = {
+          'Nomor Peserta': regNo,
+          'Nama Regu': d['Nama Regu'],
+          'Nomor Kwarran': d['Nomor Kwarran'],
+          'Nomor Gudep': d['Nomor Gudep']
+        };
         return `
           <tr class="hover:bg-stone-50">
             <td class="p-3 text-stone-500">${d['Timestamp']}</td>
@@ -2717,21 +3036,29 @@
       const q = (document.getElementById('search-nilai').value || '').toLowerCase();
       const roleLower = CURRENT_USER ? String(CURRENT_USER.role || '').toLowerCase() : '';
       const isAdmin = roleLower === 'admin';
-      const isPeserta = roleLower === 'peserta';
       const isJuri = roleLower === 'juri';
-      const juriLomba = isJuri ? (CURRENT_USER.assignedLomba || getAssignedLombaForJuri(CURRENT_USER.nama)).toLowerCase() : '';
+      const isPeserta = roleLower === 'peserta';
 
       let baseList = [...APP_DATA.penilaian].reverse();
+
+      if (isJuri && CURRENT_USER && CURRENT_USER.mataLomba) {
+        const lockedLower = String(CURRENT_USER.mataLomba).trim().toLowerCase();
+        baseList = baseList.filter(n => String(n['Nama Lomba'] || '').trim().toLowerCase() === lockedLower);
+      }
 
       if (isPeserta && CURRENT_USER) {
         const myNo = String(CURRENT_USER.nomorPeserta || '').trim().toLowerCase();
         const myReg = String(CURRENT_USER.nomorRegistrasi || '').trim().toLowerCase();
         const myRegu = String(CURRENT_USER.namaRegu || '').trim().toLowerCase();
+
         baseList = baseList.filter(n => {
           const rowNo = String(n['Nomor Peserta'] || '').trim().toLowerCase();
           const rowRegu = String(n['Nama Regu'] || '').trim().toLowerCase();
-          return (myNo && rowNo === myNo) || (myReg && rowNo === myReg) || (myRegu && rowRegu === myRegu);
+          return (myNo && rowNo === myNo) ||
+                 (myReg && rowNo === myReg) ||
+                 (myRegu && rowRegu === myRegu);
         });
+
         const totalAkumulasi = baseList.reduce((acc, item) => acc + calculateRoundedScore(item['Nilai Juri 1'], item['Nilai Juri 2']), 0);
         const kat = getKategoriGudep(CURRENT_USER.nomorGudep);
         document.getElementById('peserta-banner-no').textContent = CURRENT_USER.nomorPeserta;
@@ -2740,8 +3067,6 @@
         document.getElementById('peserta-banner-info').textContent = `Kwarran ${CURRENT_USER.nomorKwarran} • No. Gudep ${CURRENT_USER.nomorGudep} (No. Reg: ${CURRENT_USER.nomorRegistrasi})`;
         document.getElementById('peserta-banner-total').textContent = totalAkumulasi;
         document.getElementById('peserta-banner-count').textContent = `${baseList.length} Mata Lomba Dinilai`;
-      } else if (isJuri && juriLomba) {
-        baseList = baseList.filter(n => String(n['Nama Lomba'] || '').trim().toLowerCase() === juriLomba);
       }
 
       const filtered = baseList.filter(n =>
@@ -2753,19 +3078,23 @@
       document.getElementById('tbody-penilaian').innerHTML = filtered.length ? filtered.map(n => {
         const computedTotal = calculateRoundedScore(n['Nilai Juri 1'], n['Nilai Juri 2']);
         return `
-          <tr class="hover:bg-stone-50">
-            <td class="p-2.5 font-bold">${n['Nomor Peserta']}</td>
-            <td class="p-2.5">${n['Nama Regu']}</td>
-            <td class="p-2.5 font-semibold text-pramuka-primary">${n['Nama Lomba']}</td>
-            <td class="p-2.5 text-center ${isPeserta ? 'hidden' : ''}">${n['Nilai Juri 1'] || '-'}</td>
-            <td class="p-2.5 text-center ${isPeserta ? 'hidden' : ''}">${n['Nilai Juri 2'] || '-'}</td>
-            <td class="p-2.5 text-center font-extrabold text-emerald-700">${computedTotal}</td>
-            <td class="p-2.5 text-center space-x-1 whitespace-nowrap ${isPeserta ? 'hidden' : ''}">
-              <button onclick="editPenilaian(${n._rowIndex})" class="px-2 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded" title="Edit Nilai"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="deletePenilaian(${n._rowIndex})" class="px-2 py-1 bg-red-100 hover:bg-red-200 text-red-700 rounded ${isAdmin ? '' : 'hidden'}" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-            </td>
-          </tr>
-        `;
+        <tr class="hover:bg-stone-50">
+          <td class="p-2.5 font-bold">${n['Nomor Peserta']}</td>
+          <td class="p-2.5">${n['Nama Regu']}</td>
+          <td class="p-2.5 font-semibold text-pramuka-primary">${n['Nama Lomba']}</td>
+          <td class="p-2.5 text-center ${isPeserta ? 'hidden' : ''}">${n['Nilai Juri 1'] || '-'}</td>
+          <td class="p-2.5 text-center ${isPeserta ? 'hidden' : ''}">${n['Nilai Juri 2'] || '-'}</td>
+          <td class="p-2.5 text-center font-extrabold text-emerald-700">${computedTotal}</td>
+          <td class="p-2.5 text-center space-x-1 whitespace-nowrap ${isPeserta ? 'hidden' : ''}">
+            <button onclick="editPenilaian(${n._rowIndex})" class="px-2 py-1 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded" title="Edit Nilai">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button onclick="deletePenilaian(${n._rowIndex})" class="px-2 py-1 bg-red-100 hover:bg-red-200 text-red-700 rounded ${isAdmin ? '' : 'hidden'}" title="Hapus">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `;
       }).join('') : `<tr><td colspan="${isPeserta ? 4 : 7}" class="p-6 text-center text-stone-400">Belum ada data penilaian</td></tr>`;
     }
 
@@ -2774,8 +3103,12 @@
       const filtered = APP_DATA.peserta.filter(p => {
         const regNo = String(p['Nomor Peserta']).toLowerCase();
         const assignedNo = getDisplayNoPesertaForReg(p['Nomor Peserta']).toLowerCase();
-        return regNo.includes(q) || assignedNo.includes(q) || String(p['Nama Regu']).toLowerCase().includes(q) || String(p['Nomor Kwarran']).toLowerCase().includes(q);
+        return regNo.includes(q) ||
+          assignedNo.includes(q) ||
+          String(p['Nama Regu']).toLowerCase().includes(q) ||
+          String(p['Nomor Kwarran']).toLowerCase().includes(q);
       });
+
       document.getElementById('tbody-peserta').innerHTML = filtered.length ? filtered.map(p => {
         const kat = getKategoriGudep(p['Nomor Gudep']);
         const assignedNo = getDisplayNoPesertaForReg(p['Nomor Peserta']);
@@ -2786,7 +3119,11 @@
             <td class="p-3 font-bold">${p['Nama Regu']}</td>
             <td class="p-3">${p['Nomor Kwarran']}</td>
             <td class="p-3">${p['Nomor Gudep']}</td>
-            <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${kat === 'PUTRA' ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800'}">${kat}</span></td>
+            <td class="p-3 text-center">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${kat === 'PUTRA' ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800'}">
+                ${kat}
+              </span>
+            </td>
             <td class="p-3 text-center">
               <button onclick='openIdCardModal(${JSON.stringify(p)}, null, "KARTU REGISTRASI", "REGISTRASI")' class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg font-bold text-[11px]">
                 <i class="fa-solid fa-qrcode mr-1"></i> Kartu Registrasi
@@ -2805,15 +3142,28 @@
       const q = (document.getElementById('search-users')?.value || '').toLowerCase();
       const filtered = APP_DATA.users.filter(u =>
         String(u['Nama'] || '').toLowerCase().includes(q) ||
-        String(u['Role'] || '').toLowerCase().includes(q)
+        String(u['Role'] || '').toLowerCase().includes(q) ||
+        String(u['Mata Lomba'] || getJuriMataLombaByName(u['Nama']) || '').toLowerCase().includes(q)
       );
+
       document.getElementById('tbody-users').innerHTML = filtered.length ? filtered.map(u => {
         const roleRaw = String(u['Role'] || 'Juri').trim();
         const roleLower = roleRaw.toLowerCase();
-        const roleLabel = roleLower === 'admin' ? 'Admin' : (roleLower === 'panitia' ? 'Panitia' : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
-        const badgeClass = roleLower === 'admin' ? 'bg-amber-100 text-amber-800' : (roleLower === 'panitia' ? 'bg-purple-100 text-purple-800' : (roleLower === 'peserta' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'));
-        const assignedLomba = roleLower === 'juri' ? getAssignedLombaForJuri(u['Nama']) : '';
-        const lombaInfoHtml = assignedLomba ? `<div class="text-[10px] font-bold text-amber-800 mt-0.5"><i class="fa-solid fa-trophy mr-1"></i>${assignedLomba}</div>` : '';
+        const roleLabel = roleLower === 'admin'
+          ? 'Admin'
+          : (roleLower === 'panitia'
+            ? 'Panitia'
+            : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
+        const badgeClass = roleLower === 'admin'
+          ? 'bg-amber-100 text-amber-800'
+          : (roleLower === 'panitia'
+            ? 'bg-purple-100 text-purple-800'
+            : (roleLower === 'peserta' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'));
+
+        const juriLomba = roleLower === 'juri'
+          ? String(u['Mata Lomba'] || getJuriMataLombaByName(u['Nama']) || '').trim()
+          : '';
+
         const safeNama = String(u['Nama']).replace(/'/g, "\\'");
         const safePass = String(u['Password']).replace(/'/g, "\\'");
 
@@ -2823,33 +3173,54 @@
             <td class="p-3 font-bold text-pramuka-dark">${u['Nama']}</td>
             <td class="p-3 font-mono font-bold text-stone-700">${u['Password']}</td>
             <td class="p-3">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">${roleLabel}</span>
-              ${lombaInfoHtml}
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">
+                ${roleLabel}
+              </span>
+              ${juriLomba ? `<div class="text-[10px] font-bold text-blue-800 mt-1"><i class="fa-solid fa-lock text-[9px] mr-1"></i>${juriLomba}</div>` : ''}
             </td>
             <td class="p-3 text-center space-x-1 whitespace-nowrap">
-              <button onclick="copyAccountCredentials('${safeNama}', '${safePass}')" class="px-2 py-1 bg-emerald-100 text-emerald-800 rounded hover:bg-emerald-200" title="Salin Akun"><i class="fa-solid fa-copy"></i></button>
-              <button onclick="sendAccountToWhatsApp('${safeNama}', '${safePass}')" class="px-2 py-1 bg-green-600 text-white rounded hover:bg-green-700" title="Kirim Akun ke WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
-              <button onclick="editUser('${u['Nomor']}')" class="px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200" title="Edit User"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="deleteUser('${u['Nomor']}')" class="px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200" title="Hapus User"><i class="fa-solid fa-trash"></i></button>
+              <button onclick="copyAccountCredentials('${safeNama}', '${safePass}')" class="px-2 py-1 bg-emerald-100 text-emerald-800 rounded hover:bg-emerald-200" title="Salin Akun">
+                <i class="fa-solid fa-copy"></i>
+              </button>
+              <button onclick="sendAccountToWhatsApp('${safeNama}', '${safePass}')" class="px-2 py-1 bg-green-600 text-white rounded hover:bg-green-700" title="Kirim Akun ke WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+              </button>
+              <button onclick="editUser('${u['Nomor']}')" class="px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200" title="Edit User">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button onclick="deleteUser('${u['Nomor']}')" class="px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200" title="Hapus User">
+                <i class="fa-solid fa-trash"></i>
+              </button>
             </td>
           </tr>
         `;
       }).join('') : `<tr><td colspan="5" class="p-6 text-center text-stone-400">Belum ada data user</td></tr>`;
     }
 
+    // =========================================================
+    // LAPORAN & EXPORT PDF (TERPISAH PUTRA & PUTRI + PER KELOMPOK)
+    // =========================================================
     function onFilterLaporanChange() {
       const mode = document.getElementById('filter-laporan-lomba').value;
       const kelDropdown = document.getElementById('filter-laporan-kelompok');
-      if (mode === 'REKAP_KELOMPOK') kelDropdown.classList.remove('hidden');
-      else kelDropdown.classList.add('hidden');
+      if (mode === 'REKAP_KELOMPOK') {
+        kelDropdown.classList.remove('hidden');
+      } else {
+        kelDropdown.classList.add('hidden');
+      }
       renderLaporanTable();
     }
 
     function getLaporanDataset() {
       const genderFilter = document.getElementById('filter-laporan-gender').value;
       const mode = document.getElementById('filter-laporan-lomba').value;
+
       const labelGender = genderFilter === 'PUTRA' ? 'REGU PUTRA' : 'REGU PUTRI';
-      const filteredByGender = APP_DATA.penilaian.filter(n => getPesertaKategori(n['Nomor Peserta']) === genderFilter);
+
+      const filteredByGender = APP_DATA.penilaian.filter(n => {
+        const kat = getPesertaKategori(n['Nomor Peserta']);
+        return kat === genderFilter;
+      });
 
       if (mode === 'REKAP_REGU') {
         const map = {};
@@ -2857,6 +3228,7 @@
           const pInfo = findPesertaByAnyNumber(n['Nomor Peserta']);
           const assignedNo = pInfo ? (getDisplayNoPesertaForReg(pInfo['Nomor Peserta']) || String(n['Nomor Peserta']).trim()) : String(n['Nomor Peserta']).trim();
           const key = assignedNo.toLowerCase();
+
           if (!map[key]) {
             map[key] = {
               noPeserta: assignedNo,
@@ -2870,6 +3242,7 @@
           map[key].jumlahLomba += 1;
           map[key].akumulasiNilai += calculateRoundedScore(n['Nilai Juri 1'], n['Nilai Juri 2']);
         });
+
         const sorted = Object.values(map).sort((a, b) => b.akumulasiNilai - a.akumulasiNilai);
         return {
           subtitle: `REKAPITULASI KEJUARAAN ${labelGender}`,
@@ -2880,40 +3253,78 @@
 
       if (mode === 'REKAP_KELOMPOK') {
         const selectedKelompok = document.getElementById('filter-laporan-kelompok').value;
-        const lombaDiKelompok = APP_DATA.lombaList.filter(l => l.kelompok === selectedKelompok).map(l => l.nama);
-        const filteredKelompok = filteredByGender.filter(n => lombaDiKelompok.some(namaL => namaL.toLowerCase() === String(n['Nama Lomba'] || '').trim().toLowerCase()));
+        const lombaDiKelompok = APP_DATA.lombaList
+          .filter(l => l.kelompok === selectedKelompok)
+          .map(l => l.nama);
+
+        const filteredKelompok = filteredByGender.filter(n =>
+          lombaDiKelompok.some(namaL => namaL.toLowerCase() === String(n['Nama Lomba'] || '').trim().toLowerCase())
+        );
+
         const map = {};
         filteredKelompok.forEach(n => {
           const pInfo = findPesertaByAnyNumber(n['Nomor Peserta']);
           const assignedNo = pInfo ? (getDisplayNoPesertaForReg(pInfo['Nomor Peserta']) || String(n['Nomor Peserta']).trim()) : String(n['Nomor Peserta']).trim();
           const key = assignedNo.toLowerCase();
+
           if (!map[key]) {
-            map[key] = { noPeserta: assignedNo, namaRegu: pInfo ? pInfo['Nama Regu'] : n['Nama Regu'], kwarran: pInfo ? pInfo['Nomor Kwarran'] : n['Nomor Kwarran'], scoresByLomba: {}, totalKelompok: 0 };
+            map[key] = {
+              noPeserta: assignedNo,
+              namaRegu: pInfo ? pInfo['Nama Regu'] : n['Nama Regu'],
+              kwarran: pInfo ? pInfo['Nomor Kwarran'] : n['Nomor Kwarran'],
+              scoresByLomba: {},
+              totalKelompok: 0
+            };
           }
           const lombaName = String(n['Nama Lomba'] || '').trim();
           const val = calculateRoundedScore(n['Nilai Juri 1'], n['Nilai Juri 2']);
           map[key].scoresByLomba[lombaName] = (map[key].scoresByLomba[lombaName] || 0) + val;
           map[key].totalKelompok += val;
         });
+
         const sorted = Object.values(map).sort((a, b) => b.totalKelompok - a.totalKelompok);
         const headers = ["Peringkat", "No. Peserta", "Nama Regu", "Kwarran", ...lombaDiKelompok, "Total Kelompok"];
         const rows = sorted.map((r, idx) => [
-          idx + 1, r.noPeserta, r.namaRegu, r.kwarran,
+          idx + 1,
+          r.noPeserta,
+          r.namaRegu,
+          r.kwarran,
           ...lombaDiKelompok.map(lName => r.scoresByLomba[lName] !== undefined ? r.scoresByLomba[lName] : 0),
           r.totalKelompok
         ]);
-        return { subtitle: `REKAP ${selectedKelompok.toUpperCase()} - ${labelGender}`, headers, rows };
+
+        return {
+          subtitle: `REKAP ${selectedKelompok.toUpperCase()} - ${labelGender}`,
+          headers,
+          rows
+        };
       }
 
-      const list = mode === 'ALL' ? filteredByGender : filteredByGender.filter(n => n['Nama Lomba'] === mode);
+      const list = mode === 'ALL'
+        ? filteredByGender
+        : filteredByGender.filter(n => n['Nama Lomba'] === mode);
+
       const sortedList = [...list].sort((a, b) => calculateRoundedScore(b['Nilai Juri 1'], b['Nilai Juri 2']) - calculateRoundedScore(a['Nilai Juri 1'], a['Nilai Juri 2']));
+
       return {
-        subtitle: mode === 'ALL' ? `LAPORAN HASIL PENILAIAN SELURUH MATA LOMBA - ${labelGender}` : `HASIL PENILAIAN MATA LOMBA ${mode.toUpperCase()} - ${labelGender}`,
+        subtitle: mode === 'ALL'
+          ? `LAPORAN HASIL PENILAIAN SELURUH MATA LOMBA - ${labelGender}`
+          : `HASIL PENILAIAN MATA LOMBA ${mode.toUpperCase()} - ${labelGender}`,
         headers: ["Peringkat", "No. Peserta", "Nama Regu", "Kwarran", "Mata Lomba", "Juri 1", "Juri 2", "Total Nilai"],
         rows: sortedList.map((n, idx) => {
           const pInfo = findPesertaByAnyNumber(n['Nomor Peserta']);
           const displayNo = pInfo ? (getDisplayNoPesertaForReg(pInfo['Nomor Peserta']) || n['Nomor Peserta']) : n['Nomor Peserta'];
-          return [idx + 1, displayNo, n['Nama Regu'], n['Nomor Kwarran'], n['Nama Lomba'], n['Nilai Juri 1'] || '-', n['Nilai Juri 2'] || '-', calculateRoundedScore(n['Nilai Juri 1'], n['Nilai Juri 2'])];
+          const computedTotal = calculateRoundedScore(n['Nilai Juri 1'], n['Nilai Juri 2']);
+          return [
+            idx + 1,
+            displayNo,
+            n['Nama Regu'],
+            n['Nomor Kwarran'],
+            n['Nama Lomba'],
+            n['Nilai Juri 1'] || '-',
+            n['Nilai Juri 2'] || '-',
+            computedTotal
+          ];
         })
       };
     }
@@ -2921,6 +3332,7 @@
     function renderLaporanTable() {
       const dataset = getLaporanDataset();
       document.getElementById('laporan-subjudul').textContent = dataset.subtitle;
+
       document.getElementById('thead-laporan').innerHTML = `<tr>${dataset.headers.map(h => `<th class="p-2.5">${h}</th>`).join('')}</tr>`;
       document.getElementById('tbody-laporan').innerHTML = dataset.rows.length
         ? dataset.rows.map(r => `<tr>${r.map((c, i) => `<td class="p-2.5 ${i === r.length - 1 ? 'font-extrabold text-pramuka-dark' : ''}">${c}</td>`).join('')}</tr>`).join('')
@@ -2933,12 +3345,14 @@
       styleEl.textContent = `@media print { @page { size: A4 landscape; margin: 10mm; } }`;
       document.head.appendChild(styleEl);
       document.body.classList.add('printing-report');
+
       const cleanupPrint = () => {
         document.body.classList.remove('printing-report');
         const existingStyle = document.getElementById('dynamic-landscape-print-style');
         if (existingStyle) existingStyle.remove();
         window.removeEventListener('afterprint', cleanupPrint);
       };
+
       window.addEventListener('afterprint', cleanupPrint);
       window.print();
       setTimeout(cleanupPrint, 1500);
@@ -2952,7 +3366,9 @@
       const genderFilter = document.getElementById('filter-laporan-gender').value;
 
       if (s.logo && s.logo.startsWith('data:image')) {
-        try { doc.addImage(s.logo, 'PNG', 18, 10, 20, 20); } catch (e) {}
+        try {
+          doc.addImage(s.logo, 'PNG', 18, 10, 20, 20);
+        } catch (e) {}
       }
 
       doc.setFont("helvetica", "bold");
@@ -2962,6 +3378,7 @@
       doc.text("LOMBA TINGKAT REGU PENGGALANG TIGA (LT III) TAHUN 2026", 148.5, 22, { align: "center" });
       doc.setFontSize(9.5);
       doc.text(dataset.subtitle, 148.5, 28, { align: "center" });
+
       doc.setLineWidth(0.7);
       doc.line(14, 33, 283, 33);
 
@@ -2976,15 +3393,20 @@
       });
 
       let finalY = doc.lastAutoTable.finalY + 12;
-      if (finalY > 165) { doc.addPage(); finalY = 20; }
+      if (finalY > 165) {
+        doc.addPage();
+        finalY = 20;
+      }
 
       doc.setFontSize(9);
       doc.setFont("helvetica", "normal");
       doc.text("Mengetahui,", 72, finalY, { align: "center" });
       doc.text(s.tempatTanggal || "Tangerang, Oktober 2026", 225, finalY, { align: "center" });
+
       doc.setFont("helvetica", "bold");
       doc.text(s.jabatanKetua || "Ketua Panitia Pelaksana", 72, finalY + 5, { align: "center" });
       doc.text(s.jabatanJuri || "Koordinator Dewan Juri", 225, finalY + 5, { align: "center" });
+
       doc.text(s.namaKetua || "( .................................... )", 72, finalY + 24, { align: "center" });
       doc.text(s.namaJuri || "( .................................... )", 225, finalY + 24, { align: "center" });
 
