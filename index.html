@@ -1148,6 +1148,51 @@
       </div>
     </div>
   </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL POPUP: KIRIM AKUN KE WHATSAPP                       -->
+  <!-- ========================================================= -->
+  <div id="modal-wa-share" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-t-4 border-green-600">
+      <div class="p-4 bg-green-50 border-b border-green-100 flex items-center justify-between">
+        <h3 class="font-extrabold text-green-900 text-sm flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp text-xl text-green-600"></i> Kirim Akun ke WhatsApp
+        </h3>
+        <button type="button" onclick="closeWaShareModal()" class="text-stone-400 hover:text-stone-700 text-lg leading-none">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="form-wa-share" onsubmit="submitWaShare(event)" class="p-5 space-y-4">
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-3 text-xs space-y-1">
+          <p class="font-bold text-stone-500 uppercase text-[10px]">Akun yang akan dikirim:</p>
+          <p class="font-extrabold text-pramuka-dark" id="wa-modal-preview-user">-</p>
+          <p class="font-mono text-stone-700" id="wa-modal-preview-pass">-</p>
+        </div>
+
+        <div>
+          <label for="wa-modal-phone" class="block text-xs font-bold text-stone-600 uppercase mb-1">
+            Nomor WhatsApp Tujuan
+          </label>
+          <input type="tel" id="wa-modal-phone" placeholder="Contoh: 082298482886 atau 6282298482886"
+            class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none" />
+          <p class="text-[11px] text-stone-500 mt-1">
+            Kosongkan jika ingin memilih kontak secara manual di WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-xs shadow flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-base"></i> Buka WhatsApp & Kirim
+          </button>
+          <button type="button" onclick="closeWaShareModal()" class="px-4 py-2.5 bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold rounded-xl text-xs">
+            Batal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION LOGIC                              -->
   <!-- ========================================================= -->
@@ -1191,6 +1236,7 @@
     let currentFacingMode = "environment";
     let isScanningLocked = false;
     let excelBatchBuffer = [];
+    let WA_SHARE_STATE = { username: '', password: '' };
 
     // =========================================================
     // GENERATOR PASSWORD OTOMATIS 6 KARAKTER
@@ -1284,20 +1330,44 @@
     }
 
     function sendAccountToWhatsApp(username, password) {
-      const message = buildAccountMessage(username, password);
-      const inputPhone = prompt(
-        `Kirim akun "${username}" ke WhatsApp.\nMasukkan nomor WA tujuan (contoh: 082298482886 atau 6282298482886), atau kosongkan untuk memilih kontak di WhatsApp:`,
-        ""
-      );
-      if (inputPhone === null) return;
+      WA_SHARE_STATE = { username, password };
+      document.getElementById('wa-modal-preview-user').textContent = `Username : ${username}`;
+      document.getElementById('wa-modal-preview-pass').textContent = `Password : ${password}`;
+      document.getElementById('wa-modal-phone').value = '';
 
+      const modal = document.getElementById('modal-wa-share');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      setTimeout(() => document.getElementById('wa-modal-phone').focus(), 100);
+    }
+
+    function closeWaShareModal() {
+      const modal = document.getElementById('modal-wa-share');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitWaShare(e) {
+      e.preventDefault();
+      const inputPhone = document.getElementById('wa-modal-phone').value.trim();
       const phone = normalizeWaPhone(inputPhone);
+      const message = buildAccountMessage(WA_SHARE_STATE.username, WA_SHARE_STATE.password);
       const encodedMsg = encodeURIComponent(message);
+
       const waUrl = phone
         ? `https://wa.me/${phone}?text=${encodedMsg}`
         : `https://wa.me/?text=${encodedMsg}`;
 
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      const link = document.createElement('a');
+      link.href = waUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      closeWaShareModal();
     }
 
     // =========================================================
