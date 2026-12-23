@@ -326,7 +326,7 @@
           <button onclick="switchTab('peserta')" data-tab="peserta" class="nav-btn admin-panitia-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
             <i class="fa-solid fa-users"></i> Data Peserta
           </button>
-          <button onclick="switchTab('users')" data-tab="users" class="nav-btn admin-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
+          <button onclick="switchTab('users')" data-tab="users" class="nav-btn admin-panitia-users px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
             <i class="fa-solid fa-user-shield"></i> Data User
           </button>
           <button onclick="switchTab('laporan')" data-tab="laporan" class="nav-btn admin-panitia-only px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
@@ -855,11 +855,11 @@
       </div>
 
       <!-- ===================================================== -->
-      <!-- TAB 5: DATA USER (ADMIN, PANITIA, JURI & PESERTA)     -->
+      <!-- TAB 5: DATA USER (ADMIN & PANITIA - SALIN AKUN SAJA)  -->
       <!-- ===================================================== -->
       <div id="tab-users" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-primary h-fit space-y-4">
+          <div id="users-form-col" class="lg:col-span-4 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-primary h-fit space-y-4">
             <h2 id="form-user-title" class="font-extrabold text-pramuka-dark text-base border-b pb-2">
               <i class="fa-solid fa-user-gear text-pramuka-gold mr-1"></i> Input Data User
             </h2>
@@ -871,7 +871,7 @@
                 <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Role / Hak Akses *</label>
                 <select id="user-role" onchange="onUserRoleChange()" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-pramuka-gold outline-none">
                   <option value="Admin">Admin (Akses Semua Menu)</option>
-                  <option value="Panitia">Panitia (Dashboard, Scan, Peserta & Laporan)</option>
+                  <option value="Panitia">Panitia (Dashboard, Scan, Peserta, Data User & Laporan)</option>
                   <option value="Juri">Juri (Hanya Akses Penilaian)</option>
                   <option value="Peserta">Peserta (Hanya Akses Nilai Regunya)</option>
                 </select>
@@ -927,11 +927,11 @@
             </form>
           </div>
 
-          <div class="lg:col-span-8 bg-white p-6 rounded-2xl shadow space-y-4">
+          <div id="users-table-col" class="lg:col-span-8 bg-white p-6 rounded-2xl shadow space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
               <div>
                 <h2 class="font-extrabold text-pramuka-dark text-base">Daftar Akun Pengguna (Sheet: DATA USER)</h2>
-                <p class="text-xs text-stone-500">Klik ikon salin atau WhatsApp untuk membagikan tautan & kredensial akun.</p>
+                <p id="users-table-subtitle" class="text-xs text-stone-500">Klik ikon salin atau WhatsApp untuk membagikan tautan & kredensial akun.</p>
               </div>
               <input type="text" id="search-users" onkeyup="renderUsersTable()" placeholder="Cari username / role..."
                 class="px-3 py-1.5 border border-stone-300 rounded-lg text-xs outline-none" />
@@ -1385,7 +1385,7 @@
       } else if (role === 'Panitia') {
         labelEl.textContent = 'Username Panitia *';
         inputEl.placeholder = 'Contoh: Panitia1 / Sekretariat...';
-        hintEl.textContent = 'Panitia hanya dapat mengakses Dashboard, Scan Daftar Ulang, Data Peserta, dan Laporan & PDF.';
+        hintEl.textContent = 'Panitia dapat mengakses Dashboard, Scan Daftar Ulang, Data Peserta, Data User (salin akun saja), dan Laporan & PDF.';
         if (juriWrap) juriWrap.classList.add('hidden');
         if (juriSelect) juriSelect.required = false;
       } else if (role === 'Juri') {
@@ -1866,9 +1866,30 @@
       document.querySelectorAll('.admin-panitia-only').forEach(el => {
         el.style.display = (isAdmin || isPanitia) ? '' : 'none';
       });
+      document.querySelectorAll('.admin-panitia-users').forEach(el => {
+        el.style.display = (isAdmin || isPanitia) ? '' : 'none';
+      });
       document.querySelectorAll('.hide-for-panitia').forEach(el => {
         el.style.display = isPanitia ? 'none' : '';
       });
+
+      // Layout tab Data User: Admin melihat form + tabel, Panitia melihat tabel saja (salin akun)
+      const usersFormCol = document.getElementById('users-form-col');
+      const usersTableCol = document.getElementById('users-table-col');
+      const usersSubtitle = document.getElementById('users-table-subtitle');
+      if (usersFormCol && usersTableCol) {
+        if (isPanitia) {
+          usersFormCol.classList.add('hidden');
+          usersTableCol.classList.remove('lg:col-span-8');
+          usersTableCol.classList.add('lg:col-span-12');
+          if (usersSubtitle) usersSubtitle.textContent = 'Klik tombol Salin Akun untuk menyalin tautan & kredensial pengguna.';
+        } else {
+          usersFormCol.classList.remove('hidden');
+          usersTableCol.classList.remove('lg:col-span-12');
+          usersTableCol.classList.add('lg:col-span-8');
+          if (usersSubtitle) usersSubtitle.textContent = 'Klik ikon salin atau WhatsApp untuk membagikan tautan & kredensial akun.';
+        }
+      }
 
       const navLabel = document.getElementById('nav-penilaian-label');
       const bannerPeserta = document.getElementById('peserta-nilai-banner');
@@ -1930,7 +1951,7 @@
       const isPanitia = roleLower === 'panitia';
 
       if (isPanitia) {
-        const panitiaTabs = ['dashboard', 'scan', 'peserta', 'laporan'];
+        const panitiaTabs = ['dashboard', 'scan', 'peserta', 'users', 'laporan'];
         if (!panitiaTabs.includes(tabName)) {
           tabName = 'dashboard';
         }
@@ -3140,6 +3161,9 @@
 
     function renderUsersTable() {
       const q = (document.getElementById('search-users')?.value || '').toLowerCase();
+      const roleCurrent = CURRENT_USER ? String(CURRENT_USER.role || '').toLowerCase() : '';
+      const isAdmin = roleCurrent === 'admin';
+
       const filtered = APP_DATA.users.filter(u =>
         String(u['Nama'] || '').toLowerCase().includes(q) ||
         String(u['Role'] || '').toLowerCase().includes(q) ||
@@ -3167,18 +3191,8 @@
         const safeNama = String(u['Nama']).replace(/'/g, "\\'");
         const safePass = String(u['Password']).replace(/'/g, "\\'");
 
-        return `
-          <tr class="hover:bg-stone-50">
-            <td class="p-3 font-bold">${u['Nomor']}</td>
-            <td class="p-3 font-bold text-pramuka-dark">${u['Nama']}</td>
-            <td class="p-3 font-mono font-bold text-stone-700">${u['Password']}</td>
-            <td class="p-3">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">
-                ${roleLabel}
-              </span>
-              ${juriLomba ? `<div class="text-[10px] font-bold text-blue-800 mt-1"><i class="fa-solid fa-lock text-[9px] mr-1"></i>${juriLomba}</div>` : ''}
-            </td>
-            <td class="p-3 text-center space-x-1 whitespace-nowrap">
+        const aksiHtml = isAdmin
+          ? `
               <button onclick="copyAccountCredentials('${safeNama}', '${safePass}')" class="px-2 py-1 bg-emerald-100 text-emerald-800 rounded hover:bg-emerald-200" title="Salin Akun">
                 <i class="fa-solid fa-copy"></i>
               </button>
@@ -3191,6 +3205,26 @@
               <button onclick="deleteUser('${u['Nomor']}')" class="px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200" title="Hapus User">
                 <i class="fa-solid fa-trash"></i>
               </button>
+            `
+          : `
+              <button onclick="copyAccountCredentials('${safeNama}', '${safePass}')" class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded hover:bg-emerald-200 font-bold text-[11px]" title="Salin Akun">
+                <i class="fa-solid fa-copy mr-1"></i> Salin Akun
+              </button>
+            `;
+
+        return `
+          <tr class="hover:bg-stone-50">
+            <td class="p-3 font-bold">${u['Nomor']}</td>
+            <td class="p-3 font-bold text-pramuka-dark">${u['Nama']}</td>
+            <td class="p-3 font-mono font-bold text-stone-700">${u['Password']}</td>
+            <td class="p-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">
+                ${roleLabel}
+              </span>
+              ${juriLomba ? `<div class="text-[10px] font-bold text-blue-800 mt-1"><i class="fa-solid fa-lock text-[9px] mr-1"></i>${juriLomba}</div>` : ''}
+            </td>
+            <td class="p-3 text-center space-x-1 whitespace-nowrap">
+              ${aksiHtml}
             </td>
           </tr>
         `;
