@@ -493,7 +493,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-4">
               <div>
                 <h2 class="font-extrabold text-pramuka-dark text-base">Data Peserta Sudah Daftar Ulang</h2>
-                <p class="text-xs text-stone-500">Nomor Peserta otomatis di-generate (<code class="font-bold">A-001</code> Putra / <code class="font-bold">B-001</code> Putri) saat scan registrasi.</p>
+                <p class="text-xs text-stone-500">Nomor Peserta otomatis diacak (<code class="font-bold">A-001</code> s.d <code class="font-bold">A-023</code> Putra / <code class="font-bold">B-001</code> s.d <code class="font-bold">B-023</code> Putri) saat scan registrasi.</p>
               </div>
               <input type="text" id="search-du" onkeyup="renderDaftarUlangTable()" placeholder="Cari regu / kwarran / no..."
                 class="px-3 py-1.5 border border-stone-300 rounded-lg text-xs outline-none focus:border-pramuka-gold" />
@@ -793,7 +793,7 @@
                 <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Nomor Registrasi (QR Code ID) *</label>
                 <input type="text" id="peserta-nomor" required placeholder="Contoh: REG-001"
                   class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-pramuka-gold outline-none" />
-                <p class="text-[10px] text-stone-500 mt-1">Nomor Peserta (A-001 / B-001) otomatis dibuat saat scan daftar ulang.</p>
+                <p class="text-[10px] text-stone-500 mt-1">Nomor Peserta (A-001 s.d A-023 / B-001 s.d B-023) otomatis diacak saat scan daftar ulang.</p>
               </div>
               <div>
                 <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Nomor / Nama Kwarran *</label>
@@ -1538,16 +1538,35 @@
 
     function generateNextNomorPeserta(kategori) {
       const prefix = kategori === 'PUTRA' ? 'A' : 'B';
-      let maxNum = 0;
+      const usedNumbers = new Set();
 
       APP_DATA.daftarUlang.forEach(d => {
         const assigned = String(d._assignedNoPeserta || d['Nomor Peserta'] || '').trim().toUpperCase();
         if (assigned.startsWith(prefix + '-')) {
           const numPart = parseInt(assigned.split('-')[1], 10);
-          if (!isNaN(numPart) && numPart > maxNum) maxNum = numPart;
+          if (!isNaN(numPart) && numPart > 0) usedNumbers.add(numPart);
         }
       });
 
+      // Buat pool nomor acak dari 001 sampai 023 yang belum terpakai
+      const available = [];
+      for (let i = 1; i <= 23; i++) {
+        if (!usedNumbers.has(i)) {
+          available.push(i);
+        }
+      }
+
+      if (available.length > 0) {
+        const randomIndex = Math.floor(Math.random() * available.length);
+        const picked = available[randomIndex];
+        return `${prefix}-${String(picked).padStart(3, '0')}`;
+      }
+
+      // Cadangan jika semua 001–023 sudah terpakai
+      let maxNum = 23;
+      usedNumbers.forEach(n => {
+        if (n > maxNum) maxNum = n;
+      });
       return `${prefix}-${String(maxNum + 1).padStart(3, '0')}`;
     }
 
