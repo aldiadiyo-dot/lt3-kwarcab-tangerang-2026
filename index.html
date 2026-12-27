@@ -1224,6 +1224,46 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- MODAL POPUP: PILIH MATA LOMBA DOWNLOAD TEMPLATE EXCEL     -->
+  <!-- ========================================================= -->
+  <div id="modal-template-excel" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-t-4 border-emerald-600">
+      <div class="p-4 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
+        <h3 class="font-extrabold text-emerald-900 text-sm flex items-center gap-2">
+          <i class="fa-solid fa-file-excel text-lg text-emerald-600"></i> Download Template Excel Nilai
+        </h3>
+        <button type="button" onclick="closeTemplateExcelModal()" class="text-stone-400 hover:text-stone-700 text-lg leading-none">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="confirmDownloadTemplateExcel(event)" class="p-5 space-y-4">
+        <div>
+          <label for="template-excel-lomba" class="block text-xs font-bold text-stone-600 uppercase mb-1.5">
+            Pilih Mata Lomba *
+          </label>
+          <select id="template-excel-lomba" required
+            class="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl text-sm font-semibold bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none disabled:bg-stone-100 disabled:text-stone-700 disabled:cursor-not-allowed">
+            <option value="">-- Pilih Mata Lomba --</option>
+          </select>
+          <p class="text-[11px] text-stone-500 mt-1.5">
+            Header: <b>nomor peserta</b>, <b>nama lomba</b>, <b>nilai juri 1</b>, <b>nilai juri 2</b>. Baris 2 otomatis terisi satu nama lomba pilihan.
+          </p>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-download"></i> Download Template
+          </button>
+          <button type="button" onclick="closeTemplateExcelModal()" class="px-4 py-2.5 bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold rounded-xl text-xs">
+            Batal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION LOGIC                              -->
   <!-- ========================================================= -->
   <script>
@@ -1548,7 +1588,6 @@
         }
       });
 
-      // Buat pool nomor acak dari 001 sampai 023 yang belum terpakai
       const available = [];
       for (let i = 1; i <= 23; i++) {
         if (!usedNumbers.has(i)) {
@@ -1562,7 +1601,6 @@
         return `${prefix}-${String(picked).padStart(3, '0')}`;
       }
 
-      // Cadangan jika semua 001–023 sudah terpakai
       let maxNum = 23;
       usedNumbers.forEach(n => {
         if (n > maxNum) maxNum = n;
@@ -1715,7 +1753,6 @@
           };
           localStorage.setItem('lt3_settings_cache', JSON.stringify(APP_DATA.settings));
 
-          // Muat mapping mata lomba khusus Juri
           let parsedJuriMap = {};
           try {
             if (APP_DATA.settings.juriLombaMap) {
@@ -1892,7 +1929,6 @@
         el.style.display = isPanitia ? 'none' : '';
       });
 
-      // Layout tab Data User: Admin melihat form + tabel, Panitia melihat tabel saja (salin akun)
       const usersFormCol = document.getElementById('users-form-col');
       const usersTableCol = document.getElementById('users-table-col');
       const usersSubtitle = document.getElementById('users-table-subtitle');
@@ -2525,17 +2561,78 @@
     });
 
     function downloadTemplateExcel() {
+      const selectEl = document.getElementById('template-excel-lomba');
       const isJuri = CURRENT_USER && String(CURRENT_USER.role || '').toLowerCase() === 'juri';
       const lockedLomba = isJuri ? String(CURRENT_USER.mataLomba || '').trim() : '';
-      const sampleLomba = lockedLomba || (APP_DATA.lombaList.length > 0 ? APP_DATA.lombaList[0].nama : "Pionering");
-      const sampleData = [
-        { "Nomor Peserta": "A-001", "Nama Lomba": sampleLomba, "Nilai Juri 1": 85, "Nilai Juri 2": 88 },
-        { "Nomor Peserta": "B-001", "Nama Lomba": sampleLomba, "Nilai Juri 1": 90, "Nilai Juri 2": 87 }
+
+      let optionsHtml = `<option value="">-- Pilih Mata Lomba --</option>`;
+      KELOMPOK_LOMBA_OPTIONS.forEach(kel => {
+        const itemsInKel = APP_DATA.lombaList.filter(l => l.kelompok === kel);
+        if (itemsInKel.length > 0) {
+          optionsHtml += `<optgroup label="${kel}">`;
+          itemsInKel.forEach(l => {
+            optionsHtml += `<option value="${l.nama}">${l.nama}</option>`;
+          });
+          optionsHtml += `</optgroup>`;
+        }
+      });
+      selectEl.innerHTML = optionsHtml;
+
+      if (isJuri && lockedLomba) {
+        if (![...selectEl.options].some(o => o.value === lockedLomba)) {
+          const opt = document.createElement('option');
+          opt.value = lockedLomba;
+          opt.textContent = lockedLomba;
+          selectEl.appendChild(opt);
+        }
+        selectEl.value = lockedLomba;
+        selectEl.disabled = true;
+      } else {
+        selectEl.disabled = false;
+        const currentSelected = document.getElementById('nilai-nama-lomba')?.value || '';
+        if (currentSelected && [...selectEl.options].some(o => o.value === currentSelected)) {
+          selectEl.value = currentSelected;
+        }
+      }
+
+      const modal = document.getElementById('modal-template-excel');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTemplateExcelModal() {
+      const modal = document.getElementById('modal-template-excel');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmDownloadTemplateExcel(e) {
+      e.preventDefault();
+      const selectEl = document.getElementById('template-excel-lomba');
+      const selectedLomba = String(selectEl.value || '').trim();
+
+      if (!selectedLomba) {
+        showToast("Silakan pilih mata lomba terlebih dahulu!", "warning");
+        return;
+      }
+
+      // Hanya header + 1 baris otomatis terisi nama lomba pilihan
+      const sheetRows = [
+        ["nomor peserta", "nama lomba", "nilai juri 1", "nilai juri 2"],
+        ["", selectedLomba, "", ""]
       ];
-      const ws = XLSX.utils.json_to_sheet(sampleData);
+      const ws = XLSX.utils.aoa_to_sheet(sheetRows);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Template_Nilai");
-      XLSX.writeFile(wb, "Template_Impor_Penilaian_LT3_2026.xlsx");
+
+      const safeFileName = selectedLomba
+        .replace(/[\\/:*?"<>|]/g, "")
+        .trim()
+        .replace(/\s+/g, "_");
+
+      XLSX.writeFile(wb, `Template_Nilai_${safeFileName}_LT3_2026.xlsx`);
+      closeTemplateExcelModal();
+      showToast(`Template Excel "${selectedLomba}" berhasil diunduh!`);
     }
 
     function handleExcelUpload(event) {
@@ -2557,11 +2654,11 @@
         previewTbody.innerHTML = '';
 
         jsonRows.forEach(row => {
-          const no = row['Nomor Peserta'] || row['nomor_peserta'] || row['No Peserta'] || '';
-          const lombaRaw = row['Nama Lomba'] || row['nama_lomba'] || row['Lomba'] || '';
+          const no = row['nomor peserta'] || row['Nomor Peserta'] || row['nomor_peserta'] || row['No Peserta'] || '';
+          const lombaRaw = row['nama lomba'] || row['Nama Lomba'] || row['nama_lomba'] || row['Lomba'] || '';
           const lomba = lockedLomba || lombaRaw;
-          const rawJ1 = row['Nilai Juri 1'] ?? row['Juri 1'] ?? '';
-          const rawJ2 = row['Nilai Juri 2'] ?? row['Juri 2'] ?? '';
+          const rawJ1 = row['nilai juri 1'] ?? row['Nilai Juri 1'] ?? row['Juri 1'] ?? '';
+          const rawJ2 = row['nilai juri 2'] ?? row['Nilai Juri 2'] ?? row['Juri 2'] ?? '';
           const j1 = parseFloat(rawJ1) || 0;
           const j2 = parseFloat(rawJ2) || 0;
 
@@ -2597,7 +2694,7 @@
           document.getElementById('excel-preview-box').classList.remove('hidden');
           showToast(`${excelBatchBuffer.length} baris nilai siap disimpan!`);
         } else {
-          showToast("Format kolom Excel tidak sesuai template!", "error");
+          showToast("Format kolom Excel tidak sesuai template atau nomor peserta masih kosong!", "error");
         }
       };
       reader.readAsArrayBuffer(file);
