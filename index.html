@@ -54,7 +54,6 @@
       body * {
         visibility: hidden;
       }
-      /* MODE CETAK KARTU ID UKURAN A6 (97mm x 140mm area efektif di dalam margin 4mm) */
       body:not(.printing-report) #modal-id-card {
         position: static !important;
         inset: auto !important;
@@ -122,7 +121,6 @@
         background-color: #fef3c7 !important;
         color: #78350f !important;
       }
-      /* UKURAN QR CODE TETAP DIPERTAHANKAN 116px x 116px (KOTAK 132px x 132px) */
       body:not(.printing-report) #card-qrcode-box {
         width: 132px !important;
         height: 132px !important;
@@ -149,7 +147,6 @@
         display: none !important;
       }
 
-      /* MODE CETAK LAPORAN (LANDSCAPE) */
       body.printing-report #report-print-area,
       body.printing-report #report-print-area * {
         visibility: visible !important;
@@ -193,9 +190,7 @@
 </head>
 <body class="bg-pramuka-light text-stone-800 font-sans min-h-screen flex flex-col">
 
-  <!-- ========================================================= -->
-  <!-- KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT                -->
-  <!-- ========================================================= -->
+  <!-- KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT -->
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzJx4DaA9IkWcF4nQrXxW6z08qKTju6yz7gZaFad2sbZq6BpAazxYwMRNphleOVBE5bIw/exec";
   </script>
@@ -212,9 +207,7 @@
     <div class="text-sm font-medium" id="toast-msg">Notifikasi</div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- HALAMAN 1: LOGIN                                          -->
-  <!-- ========================================================= -->
+  <!-- HALAMAN 1: LOGIN -->
   <section id="login-screen" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-pramuka-dark via-pramuka-primary to-amber-900">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-t-8 border-pramuka-gold">
       <div class="p-8 text-center bg-pramuka-light/60 border-b border-stone-200">
@@ -274,9 +267,7 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- HALAMAN 2: MAIN APPLICATION SHELL                         -->
-  <!-- ========================================================= -->
+  <!-- HALAMAN 2: MAIN APPLICATION SHELL -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
     <!-- TOP HEADER -->
     <header class="bg-pramuka-dark text-white shadow-lg border-b-4 border-pramuka-gold sticky top-0 z-30">
@@ -342,9 +333,7 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6">
 
-      <!-- ===================================================== -->
-      <!-- TAB 1: DASHBOARD (ADMIN & PANITIA)                    -->
-      <!-- ===================================================== -->
+      <!-- TAB 1: DASHBOARD -->
       <div id="tab-dashboard" class="tab-content space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-2xl shadow border-l-4 border-pramuka-primary flex items-center justify-between">
@@ -389,7 +378,6 @@
           </div>
         </div>
 
-        <!-- Akses Cepat & Log Kehadiran Terbaru -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white p-6 rounded-2xl shadow space-y-4">
             <h2 class="font-bold text-pramuka-dark border-b pb-2 flex items-center gap-2">
@@ -434,12 +422,9 @@
         </div>
       </div>
 
-      <!-- ===================================================== -->
-      <!-- TAB 2: SCAN DAFTAR ULANG (KAMERA & QR SCANNER)        -->
-      <!-- ===================================================== -->
+      <!-- TAB 2: SCAN DAFTAR ULANG -->
       <div id="tab-scan" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- KOLOM KIRI: SCANNER KAMERA & USB -->
           <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow space-y-5 border-t-4 border-pramuka-gold">
             <div class="flex items-center justify-between">
               <h2 class="font-extrabold text-pramuka-dark text-base flex items-center gap-2">
@@ -450,7 +435,6 @@
               </span>
             </div>
 
-            <!-- INPUT BARCODE / QR SCANNER EKSTERNAL / MANUAL -->
             <div class="bg-pramuka-light/70 p-4 rounded-xl border border-pramuka-khaki">
               <label class="block text-xs font-bold text-pramuka-dark uppercase mb-1.5">
                 <i class="fa-solid fa-keyboard mr-1"></i> Scanner USB / Input Nomor Peserta
@@ -465,7 +449,6 @@
               <p class="text-[11px] text-stone-500 mt-1.5">Arahkan kursor di kotak ini jika menggunakan alat scanner eksternal.</p>
             </div>
 
-            <!-- KAMERA LAPTOP / HP -->
             <div class="border border-stone-200 rounded-xl p-4 bg-stone-50 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-bold text-stone-700"><i class="fa-solid fa-camera mr-1 text-pramuka-primary"></i> Kamera Laptop / HP</span>
@@ -488,7 +471,6 @@
             </div>
           </div>
 
-          <!-- KOLOM KANAN: TABEL RIWAYAT DAFTAR ULANG -->
           <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-4">
               <div>
@@ -518,12 +500,8 @@
         </div>
       </div>
 
-      <!-- ===================================================== -->
-      <!-- TAB 3: HALAMAN PENILAIAN (ADMIN, JURI, PESERTA)       -->
-      <!-- ===================================================== -->
+      <!-- TAB 3: HALAMAN PENILAIAN -->
       <div id="tab-penilaian" class="tab-content hidden space-y-6">
-
-        <!-- BANNER KHUSUS ROLE PESERTA -->
         <div id="peserta-nilai-banner" class="hidden bg-gradient-to-r from-pramuka-dark via-pramuka-primary to-amber-900 text-white p-6 rounded-2xl shadow-lg border-b-4 border-pramuka-gold">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
@@ -542,7 +520,6 @@
           </div>
         </div>
 
-        <!-- BANNER KHUSUS ROLE JURI (MATA LOMBA TERKUNCI) -->
         <div id="juri-lomba-banner" class="hidden bg-gradient-to-r from-blue-900 via-blue-800 to-pramuka-dark text-white px-5 py-3.5 rounded-2xl shadow border-l-4 border-amber-400 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg shrink-0">
@@ -559,7 +536,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- FORM INPUT / EDIT PENILAIAN MANUAL (ADMIN & JURI) -->
           <div id="penilaian-input-col" class="lg:col-span-5 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-primary space-y-4">
             <div class="flex items-center justify-between border-b pb-2.5">
               <h2 id="form-penilaian-title" class="font-extrabold text-pramuka-dark text-base flex items-center gap-2">
@@ -581,7 +557,6 @@
                 <datalist id="list-peserta-options"></datalist>
               </div>
 
-              <!-- Info Regu Otomatis Muncul -->
               <div class="grid grid-cols-2 gap-3 bg-pramuka-light/80 p-3 rounded-xl border border-pramuka-khaki">
                 <div>
                   <span class="block text-[10px] font-bold text-stone-500 uppercase">Nama Regu</span>
@@ -622,7 +597,6 @@
                 </div>
               </div>
 
-              <!-- TAMPILAN JUMLAH OTOMATIS -->
               <div class="bg-amber-50 border-2 border-pramuka-gold rounded-xl p-3.5 flex items-center justify-between">
                 <span class="text-xs font-extrabold uppercase text-pramuka-dark">Jumlah / Total Nilai:</span>
                 <span id="nilai-total-display" class="text-2xl font-black text-pramuka-gold">0</span>
@@ -634,9 +608,7 @@
             </form>
           </div>
 
-          <!-- IMPOR DARI EXCEL & DAFTAR NILAI -->
           <div id="penilaian-table-col" class="lg:col-span-7 space-y-6">
-            <!-- BOX IMPOR EXCEL (ADMIN & JURI) -->
             <div id="penilaian-excel-box" class="bg-white p-6 rounded-2xl shadow border-t-4 border-emerald-600 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -658,7 +630,6 @@
                 </button>
               </div>
 
-              <!-- PREVIEW EXCEL SEBELUM DISIMPAN -->
               <div id="excel-preview-box" class="hidden overflow-x-auto max-h-44 border rounded-xl">
                 <table class="w-full text-left text-xs">
                   <thead class="bg-emerald-700 text-white">
@@ -676,7 +647,6 @@
               </div>
             </div>
 
-            <!-- TABEL HASIL PENILAIAN TERKINI -->
             <div class="bg-white p-6 rounded-2xl shadow space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 id="tabel-penilaian-heading" class="font-bold text-pramuka-dark text-sm">Data Penilaian Tersimpan</h3>
@@ -704,9 +674,7 @@
         </div>
       </div>
 
-      <!-- ===================================================== -->
-      <!-- TAB BARU: MASTER DATA MATA LOMBA (INPUT & EDIT)       -->
-      <!-- ===================================================== -->
+      <!-- TAB 4: MASTER DATA MATA LOMBA -->
       <div id="tab-lomba" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-gold h-fit space-y-4">
@@ -777,12 +745,9 @@
         </div>
       </div>
 
-      <!-- ===================================================== -->
-      <!-- TAB 4: DATA PESERTA & CETAK KARTU QR CODE (ADMIN & PANITIA) -->
-      <!-- ===================================================== -->
+      <!-- TAB 5: DATA PESERTA -->
       <div id="tab-peserta" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- FORM TAMBAH / EDIT PESERTA -->
           <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-gold h-fit space-y-4">
             <h2 id="form-peserta-title" class="font-extrabold text-pramuka-dark text-base border-b pb-2">
               <i class="fa-solid fa-user-plus text-pramuka-gold mr-1"></i> Input Data Peserta
@@ -822,7 +787,6 @@
             </form>
           </div>
 
-          <!-- TABEL DATA PESERTA -->
           <div class="lg:col-span-8 bg-white p-6 rounded-2xl shadow space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
               <div>
@@ -854,9 +818,7 @@
         </div>
       </div>
 
-      <!-- ===================================================== -->
-      <!-- TAB 5: DATA USER (ADMIN & PANITIA - SALIN AKUN SAJA)  -->
-      <!-- ===================================================== -->
+      <!-- TAB 6: DATA USER -->
       <div id="tab-users" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div id="users-form-col" class="lg:col-span-4 bg-white p-6 rounded-2xl shadow border-t-4 border-pramuka-primary h-fit space-y-4">
@@ -878,7 +840,6 @@
                 <p id="user-role-hint" class="text-[10px] text-stone-500 mt-1">Admin memiliki akses penuh ke seluruh fitur sistem.</p>
               </div>
 
-              <!-- PILIHAN MATA LOMBA KHUSUS JURI -->
               <div id="user-juri-lomba-wrap" class="hidden">
                 <label class="block text-xs font-bold text-blue-800 uppercase mb-1">
                   <i class="fa-solid fa-trophy text-pramuka-gold mr-1"></i> Mata Lomba Khusus Juri *
@@ -954,9 +915,7 @@
         </div>
       </div>
 
-      <!-- ===================================================== -->
-      <!-- TAB 6: LAPORAN HASIL & CETAK PDF (ADMIN & PANITIA)    -->
-      <!-- ===================================================== -->
+      <!-- TAB 7: LAPORAN HASIL & CETAK PDF -->
       <div id="tab-laporan" class="tab-content hidden space-y-6">
         <div class="bg-white p-6 rounded-2xl shadow space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b pb-4">
@@ -965,20 +924,17 @@
               <p class="text-xs text-stone-500">Pilih kategori Regu Putra / Regu Putri serta jenis laporan (Rekap Kejuaraan, Rekap Per Kelompok Lomba, atau Mata Lomba).</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <!-- PILIHAN PUTRA / PUTRI -->
               <select id="filter-laporan-gender" onchange="renderLaporanTable()" class="px-3.5 py-2 border-2 border-pramuka-primary bg-pramuka-light/60 text-pramuka-dark rounded-xl text-xs font-extrabold outline-none">
                 <option value="PUTRA">Kategori: REGU PUTRA</option>
                 <option value="PUTRI">Kategori: REGU PUTRI</option>
               </select>
 
-              <!-- PILIHAN REKAP KEJUARAAN / REKAP PER KELOMPOK / MATA LOMBA -->
               <select id="filter-laporan-lomba" onchange="onFilterLaporanChange()" class="px-3.5 py-2 border border-stone-300 rounded-xl text-xs font-bold outline-none">
                 <option value="REKAP_REGU">Rekap Kejuaraan (Total Nilai Per Regu)</option>
                 <option value="REKAP_KELOMPOK">Rekap Per Kelompok Lomba</option>
                 <option value="ALL">Semua Mata Lomba (Rincian)</option>
               </select>
 
-              <!-- DROPDOWN PILIH KELOMPOK LOMBA (MUNCUL SAAT REKAP_KELOMPOK DIPILIH) -->
               <select id="filter-laporan-kelompok" onchange="renderLaporanTable()" class="hidden px-3.5 py-2 border-2 border-amber-500 bg-amber-50 text-amber-950 rounded-xl text-xs font-bold outline-none">
                 <option value="Kelompok 1 (Pengamalan Kode Kehormatan)">Kelompok 1 (Pengamalan Kode Kehormatan)</option>
                 <option value="Kelompok 2 (Pengetahuan dan Bela Negara)">Kelompok 2 (Pengetahuan dan Bela Negara)</option>
@@ -998,7 +954,6 @@
             </div>
           </div>
 
-          <!-- PREVIEW KOP & TABEL LAPORAN -->
           <div id="report-print-area" class="border border-stone-200 rounded-xl p-6 bg-stone-50/50 space-y-5">
             <div class="flex items-center justify-center gap-4 border-b-2 border-stone-800 pb-4 text-center">
               <img id="laporan-preview-logo" src="" alt="Logo Kegiatan" class="w-16 h-16 object-contain hidden shrink-0" />
@@ -1022,7 +977,6 @@
               </table>
             </div>
 
-            <!-- PREVIEW TANDA TANGAN -->
             <div class="grid grid-cols-2 gap-8 pt-6 text-center text-xs">
               <div>
                 <p class="mb-1">Mengetahui,</p>
@@ -1041,9 +995,7 @@
         </div>
       </div>
 
-      <!-- ===================================================== -->
-      <!-- TAB 7: PENGATURAN LOGO & PENGESAHAN LAPORAN (ADMIN)   -->
-      <!-- ===================================================== -->
+      <!-- TAB 8: PENGATURAN LOGO & PENGESAHAN LAPORAN -->
       <div id="tab-pengaturan" class="tab-content hidden max-w-3xl mx-auto">
         <div class="bg-white p-6 md:p-8 rounded-2xl shadow border-t-4 border-pramuka-gold space-y-6">
           <h2 class="font-extrabold text-pramuka-dark text-lg border-b pb-3 flex items-center gap-2">
@@ -1051,7 +1003,6 @@
           </h2>
 
           <form id="form-pengaturan" class="space-y-5">
-            <!-- UPLOAD LOGO -->
             <div class="bg-pramuka-light/60 p-4 rounded-xl border border-pramuka-khaki flex flex-col sm:flex-row items-center gap-5">
               <div class="w-24 h-24 rounded-xl bg-white border-2 border-dashed border-stone-300 flex items-center justify-center overflow-hidden shrink-0">
                 <img id="setting-logo-preview" src="" alt="Preview Logo" class="w-full h-full object-contain hidden p-1" />
@@ -1065,7 +1016,6 @@
               </div>
             </div>
 
-            <!-- TEMPAT & TANGGAL PENGESAHAN LAPORAN -->
             <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-1.5">
               <label for="set-tempat-tanggal" class="block text-xs font-bold uppercase text-pramuka-dark">
                 <i class="fa-solid fa-calendar-day text-pramuka-gold mr-1"></i> Tempat & Tanggal Pengesahan Laporan
@@ -1116,12 +1066,9 @@
     </main>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL POPUP: KARTU REGISTRASI & KARTU PESERTA (UKURAN A6) -->
-  <!-- ========================================================= -->
+  <!-- MODAL KARTU REGISTRASI & KARTU PESERTA (UKURAN A6) -->
   <div id="modal-id-card" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 backdrop-blur-xs overflow-y-auto">
     <div id="id-card-wrapper" class="bg-white rounded-2xl shadow-2xl w-[366px] max-w-full overflow-hidden border-[3px] border-pramuka-gold animate-bounce-once my-auto">
-      <!-- AREA CETAK A6 PORTRAIT (105mm x 148mm) DENGAN UKURAN QR CODE TETAP 116px -->
       <div id="print-area" class="bg-gradient-to-b from-pramuka-dark via-pramuka-primary to-stone-800 text-white px-4 py-3.5 text-center relative flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-center gap-2 mb-2 border-b border-amber-500/40 pb-2">
@@ -1159,7 +1106,6 @@
             </div>
           </div>
 
-          <!-- QR CODE RENDER (UKURAN TETAP 116px x 116px) -->
           <div class="pt-1.5 flex flex-col items-center justify-center">
             <div id="card-qrcode-box" class="w-[132px] h-[132px] p-2 bg-white border border-stone-200 rounded-xl flex items-center justify-center shrink-0"></div>
           </div>
@@ -1179,9 +1125,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL POPUP: KIRIM AKUN KE WHATSAPP                       -->
-  <!-- ========================================================= -->
+  <!-- MODAL KIRIM AKUN KE WHATSAPP -->
   <div id="modal-wa-share" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-t-4 border-green-600">
       <div class="p-4 bg-green-50 border-b border-green-100 flex items-center justify-between">
@@ -1223,9 +1167,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL POPUP: PILIH MATA LOMBA DOWNLOAD TEMPLATE EXCEL     -->
-  <!-- ========================================================= -->
+  <!-- MODAL DOWNLOAD TEMPLATE EXCEL -->
   <div id="modal-template-excel" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-t-4 border-emerald-600">
       <div class="p-4 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
@@ -1263,11 +1205,8 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
-  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
   <script>
-    // DAFTAR KELOMPOK LOMBA RESMI LT III
     const KELOMPOK_LOMBA_OPTIONS = [
       "Kelompok 1 (Pengamalan Kode Kehormatan)",
       "Kelompok 2 (Pengetahuan dan Bela Negara)",
@@ -1277,7 +1216,6 @@
       "Kelompok 6 (Mental, Seni dan Budaya)"
     ];
 
-    // DAFTAR MATA LOMBA BAWAAN DENGAN KELOMPOKNYA
     const DEFAULT_LOMBA_LIST = [
       { kelompok: "Kelompok 1 (Pengamalan Kode Kehormatan)", nama: "Pengamalan Kode Kehormatan & Ibadah" },
       { kelompok: "Kelompok 2 (Pengetahuan dan Bela Negara)", nama: "Pengetahuan Umum & Kepramukaan (PUPK)" },
@@ -1291,7 +1229,6 @@
       { kelompok: "Kelompok 6 (Mental, Seni dan Budaya)", nama: "Pentas Seni Budaya" }
     ];
 
-    // STATE GLOBAL APLIKASI
     let APP_DATA = {
       users: [],
       peserta: [],
@@ -1309,9 +1246,6 @@
     let excelBatchBuffer = [];
     let WA_SHARE_STATE = { username: '', password: '' };
 
-    // =========================================================
-    // HELPER: MATA LOMBA KHUSUS JURI
-    // =========================================================
     function getJuriMataLombaByName(namaUser) {
       const key = String(namaUser || '').trim().toLowerCase();
       if (!key) return '';
@@ -1372,9 +1306,6 @@
       }
     }
 
-    // =========================================================
-    // GENERATOR PASSWORD OTOMATIS 6 KARAKTER
-    // =========================================================
     function generateStrongPassword6() {
       const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
       const lower = "abcdefghijkmnopqrstuvwxyz";
@@ -1383,29 +1314,18 @@
       const allChars = upper + lower + numbers + symbols;
 
       const pick = (str) => str[Math.floor(Math.random() * str.length)];
-
-      const chars = [
-        pick(upper),
-        pick(lower),
-        pick(numbers),
-        pick(symbols),
-        pick(allChars),
-        pick(allChars)
-      ];
+      const chars = [pick(upper), pick(lower), pick(numbers), pick(symbols), pick(allChars), pick(allChars)];
 
       for (let i = chars.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [chars[i], chars[j]] = [chars[j], chars[i]];
       }
-
       return chars.join('');
     }
 
     function fillGeneratedPassword() {
       const passInput = document.getElementById('user-password');
-      if (passInput) {
-        passInput.value = generateStrongPassword6();
-      }
+      if (passInput) passInput.value = generateStrongPassword6();
     }
 
     function onUserRoleChange() {
@@ -1482,7 +1402,6 @@
       const modal = document.getElementById('modal-wa-share');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-
       setTimeout(() => document.getElementById('wa-modal-phone').focus(), 100);
     }
 
@@ -1510,13 +1429,9 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
       closeWaShareModal();
     }
 
-    // =========================================================
-    // HELPER: KATEGORI PUTRA (GUDEP GANJIL) / PUTRI (GUDEP GENAP)
-    // =========================================================
     function getKategoriGudep(nomorGudep) {
       const str = String(nomorGudep || '').trim();
       const matches = str.match(/\d+/g);
@@ -1567,9 +1482,7 @@
         d._assignedNoPeserta = assignedNo;
         d._nomorRegistrasi = regNo || rawNo;
 
-        if (regNo) {
-          map[regNo.toLowerCase()] = assignedNo;
-        }
+        if (regNo) map[regNo.toLowerCase()] = assignedNo;
         map[assignedNo.toLowerCase()] = assignedNo;
       });
 
@@ -1590,21 +1503,16 @@
 
       const available = [];
       for (let i = 1; i <= 23; i++) {
-        if (!usedNumbers.has(i)) {
-          available.push(i);
-        }
+        if (!usedNumbers.has(i)) available.push(i);
       }
 
       if (available.length > 0) {
-        const randomIndex = Math.floor(Math.random() * available.length);
-        const picked = available[randomIndex];
+        const picked = available[Math.floor(Math.random() * available.length)];
         return `${prefix}-${String(picked).padStart(3, '0')}`;
       }
 
       let maxNum = 23;
-      usedNumbers.forEach(n => {
-        if (n > maxNum) maxNum = n;
-      });
+      usedNumbers.forEach(n => { if (n > maxNum) maxNum = n; });
       return `${prefix}-${String(maxNum + 1).padStart(3, '0')}`;
     }
 
@@ -1627,7 +1535,6 @@
         );
         if (found) return found;
       }
-
       return null;
     }
 
@@ -1648,19 +1555,11 @@
     function normalizeLombaList(rawList) {
       if (!Array.isArray(rawList)) return [];
       return rawList.map(item => {
-        if (typeof item === 'string') {
-          return { kelompok: KELOMPOK_LOMBA_OPTIONS[2], nama: item.trim() };
-        }
-        return {
-          kelompok: item.kelompok || KELOMPOK_LOMBA_OPTIONS[2],
-          nama: String(item.nama || '').trim()
-        };
+        if (typeof item === 'string') return { kelompok: KELOMPOK_LOMBA_OPTIONS[2], nama: item.trim() };
+        return { kelompok: item.kelompok || KELOMPOK_LOMBA_OPTIONS[2], nama: String(item.nama || '').trim() };
       }).filter(item => item.nama !== '');
     }
 
-    // =========================================================
-    // INISIALISASI SAAT HALAMAN DIMUAT
-    // =========================================================
     window.addEventListener('DOMContentLoaded', async () => {
       fillGeneratedPassword();
       const savedUser = sessionStorage.getItem('lt3_user');
@@ -1708,15 +1607,11 @@
       setTimeout(() => toast.classList.add('hidden'), 3800);
     }
 
-    // =========================================================
-    // KOMUNIKASI API GOOGLE APPS SCRIPT
-    // =========================================================
     async function apiCall(payload) {
       if (API_URL.includes("GANTI_DENGAN_ID")) {
         showToast("Harap masukkan URL Web App Apps Script pada variabel API_URL di kode HTML!", "error");
         throw new Error("API_URL belum dikonfigurasi");
       }
-
       const response = await fetch(API_URL, {
         method: 'POST',
         body: JSON.stringify(payload)
@@ -1755,9 +1650,8 @@
 
           let parsedJuriMap = {};
           try {
-            if (APP_DATA.settings.juriLombaMap) {
-              parsedJuriMap = JSON.parse(APP_DATA.settings.juriLombaMap);
-            } else {
+            if (APP_DATA.settings.juriLombaMap) parsedJuriMap = JSON.parse(APP_DATA.settings.juriLombaMap);
+            else {
               const localJuriMap = localStorage.getItem('lt3_juri_lomba_map');
               if (localJuriMap) parsedJuriMap = JSON.parse(localJuriMap);
             }
@@ -1780,9 +1674,7 @@
 
           let savedLomba = [];
           if (APP_DATA.settings.daftarMataLomba) {
-            try {
-              savedLomba = normalizeLombaList(JSON.parse(APP_DATA.settings.daftarMataLomba));
-            } catch (e) {}
+            try { savedLomba = normalizeLombaList(JSON.parse(APP_DATA.settings.daftarMataLomba)); } catch (e) {}
           }
           if (!Array.isArray(savedLomba) || savedLomba.length === 0) {
             const localCache = localStorage.getItem('lt3_mata_lomba_v2');
@@ -1809,9 +1701,6 @@
       }
     }
 
-    // =========================================================
-    // SISTEM LOGIN & LOGOUT (ADMIN, PANITIA, JURI, PESERTA)
-    // =========================================================
     function togglePassVisibility() {
       const inp = document.getElementById('login-password');
       const eye = document.getElementById('eye-icon');
@@ -1852,17 +1741,10 @@
 
       if (normalizedRole === 'Juri') {
         const mataLombaJuri = String(rawUserObj.mataLomba || rawUserObj['Mata Lomba'] || getJuriMataLombaByName(namaRaw) || '').trim();
-        return {
-          nama: namaRaw,
-          role: 'Juri',
-          mataLomba: mataLombaJuri
-        };
+        return { nama: namaRaw, role: 'Juri', mataLomba: mataLombaJuri };
       }
 
-      return {
-        nama: namaRaw,
-        role: normalizedRole
-      };
+      return { nama: namaRaw, role: normalizedRole };
     }
 
     document.getElementById('form-login').addEventListener('submit', async (e) => {
@@ -1916,18 +1798,10 @@
         ? `Juri • ${CURRENT_USER.mataLomba}`
         : CURRENT_USER.role;
 
-      document.querySelectorAll('.admin-only').forEach(el => {
-        el.style.display = isAdmin ? '' : 'none';
-      });
-      document.querySelectorAll('.admin-panitia-only').forEach(el => {
-        el.style.display = (isAdmin || isPanitia) ? '' : 'none';
-      });
-      document.querySelectorAll('.admin-panitia-users').forEach(el => {
-        el.style.display = (isAdmin || isPanitia) ? '' : 'none';
-      });
-      document.querySelectorAll('.hide-for-panitia').forEach(el => {
-        el.style.display = isPanitia ? 'none' : '';
-      });
+      document.querySelectorAll('.admin-only').forEach(el => { el.style.display = isAdmin ? '' : 'none'; });
+      document.querySelectorAll('.admin-panitia-only').forEach(el => { el.style.display = (isAdmin || isPanitia) ? '' : 'none'; });
+      document.querySelectorAll('.admin-panitia-users').forEach(el => { el.style.display = (isAdmin || isPanitia) ? '' : 'none'; });
+      document.querySelectorAll('.hide-for-panitia').forEach(el => { el.style.display = isPanitia ? 'none' : ''; });
 
       const usersFormCol = document.getElementById('users-form-col');
       const usersTableCol = document.getElementById('users-table-col');
@@ -1983,12 +1857,8 @@
       }
 
       refreshAllViews();
-
-      if (isAdmin || isPanitia) {
-        switchTab('dashboard');
-      } else {
-        switchTab('penilaian');
-      }
+      if (isAdmin || isPanitia) switchTab('dashboard');
+      else switchTab('penilaian');
     }
 
     function logout() {
@@ -2007,9 +1877,7 @@
 
       if (isPanitia) {
         const panitiaTabs = ['dashboard', 'scan', 'peserta', 'users', 'laporan'];
-        if (!panitiaTabs.includes(tabName)) {
-          tabName = 'dashboard';
-        }
+        if (!panitiaTabs.includes(tabName)) tabName = 'dashboard';
       } else if (!isAdmin && tabName !== 'penilaian') {
         tabName = 'penilaian';
       }
@@ -2029,16 +1897,10 @@
         activeBtn.classList.add('bg-pramuka-gold', 'text-white', 'shadow');
       }
 
-      if (tabName === 'scan') {
-        setTimeout(() => document.getElementById('scan-input-code').focus(), 200);
-      } else {
-        stopCameraScanner();
-      }
+      if (tabName === 'scan') setTimeout(() => document.getElementById('scan-input-code').focus(), 200);
+      else stopCameraScanner();
     }
 
-    // =========================================================
-    // AUDIO BEEP & TEXT-TO-SPEECH (BAHASA INDONESIA)
-    // =========================================================
     function playBeep(type = 'success') {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -2075,9 +1937,6 @@
       }
     }
 
-    // =========================================================
-    // FITUR SCAN DAFTAR ULANG (KAMERA + QR SCANNER)
-    // =========================================================
     document.getElementById('form-manual-scan').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('scan-input-code');
@@ -2203,16 +2062,13 @@
           });
           rebuildRegistrationMappings();
           refreshAllViews();
-
           openIdCardModal(p, res.timestamp, "TERDAFTAR ULANG", "PESERTA", generatedNoPeserta);
-
         } else if (res.status === 'duplicate') {
           playBeep('error');
           const assignedNo = getDisplayNoPesertaForReg(noRegistrasi) || generatedNoPeserta;
           speakText(`Perhatian! ${res.peserta['Nama Regu']} sudah melakukan daftar ulang sebelumnya.`);
           showToast(res.message, 'warning');
           openIdCardModal(res.peserta, res.waktuSebelumnya, "SUDAH DAFTAR ULANG SEBELUMNYA", "PESERTA", assignedNo);
-
         } else {
           playBeep('error');
           speakText("Nomor registrasi tidak ditemukan.");
@@ -2226,9 +2082,6 @@
       }
     }
 
-    // =========================================================
-    // KARTU REGISTRASI & KARTU PESERTA MODAL + QR CODE GENERATOR
-    // =========================================================
     function openIdCardModal(peserta, timestamp = null, badgeText = "KARTU REGISTRASI", cardType = "REGISTRASI", overrideNoPeserta = null) {
       const noRegistrasi = String(peserta['Nomor Peserta'] || '').trim();
       const assignedNo = overrideNoPeserta || getDisplayNoPesertaForReg(noRegistrasi);
@@ -2246,9 +2099,7 @@
       document.getElementById('card-no-peserta').textContent = primaryCode;
 
       const statusBadgeEl = document.getElementById('card-status-badge');
-      if (statusBadgeEl) {
-        statusBadgeEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${badgeText}`;
-      }
+      if (statusBadgeEl) statusBadgeEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${badgeText}`;
 
       const subNoEl = document.getElementById('card-sub-no-info');
       if (isKartuPeserta) {
@@ -2282,9 +2133,7 @@
       setTimeout(() => {
         const qrImg = qrBox.querySelector('img');
         const qrCanvas = qrBox.querySelector('canvas');
-        if (qrImg && qrCanvas) {
-          qrCanvas.style.display = 'none';
-        }
+        if (qrImg && qrCanvas) qrCanvas.style.display = 'none';
       }, 50);
 
       const modal = document.getElementById('modal-id-card');
@@ -2299,9 +2148,6 @@
       document.getElementById('scan-input-code').focus();
     }
 
-    // =========================================================
-    // MASTER DATA MATA LOMBA (KELOMPOK + MATA LOMBA)
-    // =========================================================
     document.getElementById('form-lomba').addEventListener('submit', async (e) => {
       e.preventDefault();
       const isEdit = document.getElementById('lomba-is-edit').value === 'true';
@@ -2359,10 +2205,7 @@
       try {
         await apiCall({
           action: 'saveSettings',
-          settings: {
-            ...APP_DATA.settings,
-            daftarMataLomba: JSON.stringify(APP_DATA.lombaList)
-          }
+          settings: { ...APP_DATA.settings, daftarMataLomba: JSON.stringify(APP_DATA.lombaList) }
         });
         showToast("Daftar mata lomba berhasil diperbarui!");
       } catch (e) {
@@ -2401,9 +2244,6 @@
       `).join('') : `<tr><td colspan="4" class="p-6 text-center text-stone-400">Belum ada mata lomba pada kelompok ini</td></tr>`;
     }
 
-    // =========================================================
-    // PENILAIAN (INPUT MANUAL + EDIT BARIS + IMPOR EXCEL)
-    // =========================================================
     function calculateRoundedScore(rawJ1, rawJ2) {
       const s1 = String(rawJ1 ?? '').trim();
       const s2 = String(rawJ2 ?? '').trim();
@@ -2412,13 +2252,9 @@
       const v1 = parseFloat(s1) || 0;
       const v2 = parseFloat(s2) || 0;
 
-      if (hasJ1 && hasJ2) {
-        return Math.round((v1 + v2) / 2);
-      } else if (hasJ1) {
-        return Math.round(v1);
-      } else if (hasJ2) {
-        return Math.round(v2);
-      }
+      if (hasJ1 && hasJ2) return Math.round((v1 + v2) / 2);
+      if (hasJ1) return Math.round(v1);
+      if (hasJ2) return Math.round(v2);
       return 0;
     }
 
@@ -2440,8 +2276,7 @@
     function hitungTotalNilai() {
       const rawJ1 = document.getElementById('nilai-juri-1').value;
       const rawJ2 = document.getElementById('nilai-juri-2').value;
-      const total = calculateRoundedScore(rawJ1, rawJ2);
-      document.getElementById('nilai-total-display').textContent = total;
+      document.getElementById('nilai-total-display').textContent = calculateRoundedScore(rawJ1, rawJ2);
     }
 
     function editPenilaian(rowIndex) {
@@ -2520,7 +2355,6 @@
         showToast("Nama Mata Lomba wajib dipilih!", "warning");
         return;
       }
-
       if (String(rawJ1).trim() === '' && String(rawJ2).trim() === '') {
         showToast("Harap isi minimal salah satu nilai juri!", "warning");
         return;
@@ -2528,20 +2362,18 @@
 
       showLoader(editRowIndex ? "Memperbarui data penilaian..." : "Menyimpan nilai ke Google Sheets...");
       try {
-        if (editRowIndex) {
-          await apiCall({ action: 'deletePenilaian', rowIndex: Number(editRowIndex) });
-        }
+        if (editRowIndex) await apiCall({ action: 'deletePenilaian', rowIndex: Number(editRowIndex) });
 
         const res = await apiCall({
           action: 'savePenilaian',
           data: {
             nomorPeserta: noPesertaToSave,
-            namaRegu: namaRegu,
+            namaRegu,
             nomorKwarran: kwarran,
-            namaLomba: namaLomba,
+            namaLomba,
             nilaiJuri1: j1,
             nilaiJuri2: j2,
-            totalNilai: totalNilai,
+            totalNilai,
             penginput: CURRENT_USER.nama
           }
         });
@@ -2570,9 +2402,7 @@
         const itemsInKel = APP_DATA.lombaList.filter(l => l.kelompok === kel);
         if (itemsInKel.length > 0) {
           optionsHtml += `<optgroup label="${kel}">`;
-          itemsInKel.forEach(l => {
-            optionsHtml += `<option value="${l.nama}">${l.nama}</option>`;
-          });
+          itemsInKel.forEach(l => { optionsHtml += `<option value="${l.nama}">${l.nama}</option>`; });
           optionsHtml += `</optgroup>`;
         }
       });
@@ -2590,9 +2420,7 @@
       } else {
         selectEl.disabled = false;
         const currentSelected = document.getElementById('nilai-nama-lomba')?.value || '';
-        if (currentSelected && [...selectEl.options].some(o => o.value === currentSelected)) {
-          selectEl.value = currentSelected;
-        }
+        if (currentSelected && [...selectEl.options].some(o => o.value === currentSelected)) selectEl.value = currentSelected;
       }
 
       const modal = document.getElementById('modal-template-excel');
@@ -2608,15 +2436,12 @@
 
     function confirmDownloadTemplateExcel(e) {
       e.preventDefault();
-      const selectEl = document.getElementById('template-excel-lomba');
-      const selectedLomba = String(selectEl.value || '').trim();
-
+      const selectedLomba = String(document.getElementById('template-excel-lomba').value || '').trim();
       if (!selectedLomba) {
         showToast("Silakan pilih mata lomba terlebih dahulu!", "warning");
         return;
       }
 
-      // Hanya header + 1 baris otomatis terisi nama lomba pilihan
       const sheetRows = [
         ["nomor peserta", "nama lomba", "nilai juri 1", "nilai juri 2"],
         ["", selectedLomba, "", ""]
@@ -2625,11 +2450,7 @@
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Template_Nilai");
 
-      const safeFileName = selectedLomba
-        .replace(/[\\/:*?"<>|]/g, "")
-        .trim()
-        .replace(/\s+/g, "_");
-
+      const safeFileName = selectedLomba.replace(/[\\/:*?"<>|]/g, "").trim().replace(/\s+/g, "_");
       XLSX.writeFile(wb, `Template_Nilai_${safeFileName}_LT3_2026.xlsx`);
       closeTemplateExcelModal();
       showToast(`Template Excel "${selectedLomba}" berhasil diunduh!`);
@@ -2709,7 +2530,6 @@
           rows: excelBatchBuffer,
           penginput: CURRENT_USER.nama
         });
-
         if (res.status === 'success') {
           showToast(res.message);
           excelBatchBuffer = [];
@@ -2741,9 +2561,6 @@
       }
     }
 
-    // =========================================================
-    // CRUD DATA PESERTA
-    // =========================================================
     document.getElementById('form-peserta').addEventListener('submit', async (e) => {
       e.preventDefault();
       const isEdit = document.getElementById('peserta-is-edit').value === 'true';
@@ -2803,9 +2620,6 @@
       }
     }
 
-    // =========================================================
-    // CRUD DATA USER (ADMIN, PANITIA, JURI & PESERTA)
-    // =========================================================
     document.getElementById('form-user').addEventListener('submit', async (e) => {
       e.preventDefault();
       const isEdit = document.getElementById('user-is-edit').value === 'true';
@@ -2818,7 +2632,6 @@
         showToast("Username dan Password wajib diisi!", "warning");
         return;
       }
-
       if (roleInput === 'Juri' && !mataLombaInput) {
         showToast("Silakan pilih Mata Lomba Khusus untuk akun Juri!", "warning");
         return;
@@ -2838,11 +2651,8 @@
         const res = await apiCall({ action: 'saveUser', data });
         if (res.status === 'success') {
           const userKey = namaInput.toLowerCase();
-          if (roleInput === 'Juri' && mataLombaInput) {
-            APP_DATA.juriLombaMap[userKey] = mataLombaInput;
-          } else {
-            delete APP_DATA.juriLombaMap[userKey];
-          }
+          if (roleInput === 'Juri' && mataLombaInput) APP_DATA.juriLombaMap[userKey] = mataLombaInput;
+          else delete APP_DATA.juriLombaMap[userKey];
           await persistJuriLombaMapToServer();
 
           showToast(res.message);
@@ -2868,9 +2678,7 @@
       const roleLower = roleRaw.toLowerCase();
       document.getElementById('user-role').value = roleLower === 'admin'
         ? 'Admin'
-        : (roleLower === 'panitia'
-          ? 'Panitia'
-          : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
+        : (roleLower === 'panitia' ? 'Panitia' : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
       onUserRoleChange();
 
       const juriSelect = document.getElementById('user-mata-lomba');
@@ -2918,9 +2726,6 @@
       }
     }
 
-    // =========================================================
-    // PENGATURAN LOGO & PENGESAHAN LAPORAN
-    // =========================================================
     let tempLogoBase64 = "";
 
     function handleLogoUpload(event) {
@@ -2934,15 +2739,11 @@
           const canvas = document.createElement('canvas');
           const maxDim = 200;
           let w = img.width, h = img.height;
-          if (w > h) {
-            if (w > maxDim) { h *= maxDim / w; w = maxDim; }
-          } else {
-            if (h > maxDim) { w *= maxDim / h; h = maxDim; }
-          }
+          if (w > h) { if (w > maxDim) { h *= maxDim / w; w = maxDim; } }
+          else { if (h > maxDim) { w *= maxDim / h; h = maxDim; } }
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           tempLogoBase64 = canvas.toDataURL('image/png', 0.8);
 
           APP_DATA.settings.logo = tempLogoBase64;
@@ -2976,11 +2777,8 @@
       showLoader("Menyimpan pengaturan ke Google Sheets...");
       try {
         const res = await apiCall({ action: 'saveSettings', settings: settingsPayload });
-        if (res.status === 'success') {
-          showToast(res.message || "Pengaturan Logo & Tanda Tangan berhasil disimpan!");
-        } else {
-          showToast(res.message || "Tersimpan di browser, periksa koneksi server.", "warning");
-        }
+        if (res.status === 'success') showToast(res.message || "Pengaturan Logo & Tanda Tangan berhasil disimpan!");
+        else showToast(res.message || "Tersimpan di browser, periksa koneksi server.", "warning");
       } catch (err) {
         showToast("Pengaturan diterapkan di browser (gagal sinkron ke server).", "warning");
       } finally {
@@ -2992,8 +2790,7 @@
       const s = APP_DATA.settings || {};
       const logo = s.logo || '';
 
-      const logoIds = ['login-logo-img', 'header-logo-img', 'card-logo-img', 'laporan-preview-logo', 'setting-logo-preview'];
-      logoIds.forEach(id => {
+      ['login-logo-img', 'header-logo-img', 'card-logo-img', 'laporan-preview-logo', 'setting-logo-preview'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           if (logo) {
@@ -3033,14 +2830,10 @@
       document.getElementById('prev-nama-juri').textContent = s.namaJuri || '( .................................... )';
     }
 
-    // =========================================================
-    // RENDER SEMUA TABEL & STATISTIK
-    // =========================================================
     function refreshAllViews() {
       const totalP = APP_DATA.peserta.length;
       const totalDU = APP_DATA.daftarUlang.length;
-      let countPutra = 0;
-      let countPutri = 0;
+      let countPutra = 0, countPutri = 0;
       APP_DATA.peserta.forEach(p => {
         if (getKategoriGudep(p['Nomor Gudep']) === 'PUTRA') countPutra++;
         else countPutri++;
@@ -3091,22 +2884,16 @@
         const itemsInKel = APP_DATA.lombaList.filter(l => l.kelompok === kel);
         if (itemsInKel.length > 0) {
           lombaOptionsHtml += `<optgroup label="${kel}">`;
-          itemsInKel.forEach(l => {
-            lombaOptionsHtml += `<option value="${l.nama}">${l.nama}</option>`;
-          });
+          itemsInKel.forEach(l => { lombaOptionsHtml += `<option value="${l.nama}">${l.nama}</option>`; });
           lombaOptionsHtml += `</optgroup>`;
         }
       });
       selectLomba.innerHTML = lombaOptionsHtml;
-      if (APP_DATA.lombaList.some(l => l.nama === currentSelectedLomba)) {
-        selectLomba.value = currentSelectedLomba;
-      }
+      if (APP_DATA.lombaList.some(l => l.nama === currentSelectedLomba)) selectLomba.value = currentSelectedLomba;
 
       if (userMataLombaSelect) {
         userMataLombaSelect.innerHTML = lombaOptionsHtml;
-        if (APP_DATA.lombaList.some(l => l.nama === currentUserMataLomba)) {
-          userMataLombaSelect.value = currentUserMataLomba;
-        }
+        if (APP_DATA.lombaList.some(l => l.nama === currentUserMataLomba)) userMataLombaSelect.value = currentUserMataLomba;
       }
 
       applyJuriLombaLockUI();
@@ -3186,14 +2973,10 @@
       if (isPeserta && CURRENT_USER) {
         const myNo = String(CURRENT_USER.nomorPeserta || '').trim().toLowerCase();
         const myReg = String(CURRENT_USER.nomorRegistrasi || '').trim().toLowerCase();
-        const myRegu = String(CURRENT_USER.namaRegu || '').trim().toLowerCase();
 
         baseList = baseList.filter(n => {
           const rowNo = String(n['Nomor Peserta'] || '').trim().toLowerCase();
-          const rowRegu = String(n['Nama Regu'] || '').trim().toLowerCase();
-          return (myNo && rowNo === myNo) ||
-                 (myReg && rowNo === myReg) ||
-                 (myRegu && rowRegu === myRegu);
+          return (myNo && rowNo === myNo) || (myReg && rowNo === myReg);
         });
 
         const totalAkumulasi = baseList.reduce((acc, item) => acc + calculateRoundedScore(item['Nilai Juri 1'], item['Nilai Juri 2']), 0);
@@ -3240,8 +3023,7 @@
       const filtered = APP_DATA.peserta.filter(p => {
         const regNo = String(p['Nomor Peserta']).toLowerCase();
         const assignedNo = getDisplayNoPesertaForReg(p['Nomor Peserta']).toLowerCase();
-        return regNo.includes(q) ||
-          assignedNo.includes(q) ||
+        return regNo.includes(q) || assignedNo.includes(q) ||
           String(p['Nama Regu']).toLowerCase().includes(q) ||
           String(p['Nomor Kwarran']).toLowerCase().includes(q);
       });
@@ -3291,14 +3073,10 @@
         const roleLower = roleRaw.toLowerCase();
         const roleLabel = roleLower === 'admin'
           ? 'Admin'
-          : (roleLower === 'panitia'
-            ? 'Panitia'
-            : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
+          : (roleLower === 'panitia' ? 'Panitia' : (roleLower === 'peserta' ? 'Peserta' : 'Juri'));
         const badgeClass = roleLower === 'admin'
           ? 'bg-amber-100 text-amber-800'
-          : (roleLower === 'panitia'
-            ? 'bg-purple-100 text-purple-800'
-            : (roleLower === 'peserta' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'));
+          : (roleLower === 'panitia' ? 'bg-purple-100 text-purple-800' : (roleLower === 'peserta' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'));
 
         const juriLomba = roleLower === 'juri'
           ? String(u['Mata Lomba'] || getJuriMataLombaByName(u['Nama']) || '').trim()
@@ -3339,38 +3117,26 @@
               </span>
               ${juriLomba ? `<div class="text-[10px] font-bold text-blue-800 mt-1"><i class="fa-solid fa-lock text-[9px] mr-1"></i>${juriLomba}</div>` : ''}
             </td>
-            <td class="p-3 text-center space-x-1 whitespace-nowrap">
-              ${aksiHtml}
-            </td>
+            <td class="p-3 text-center space-x-1 whitespace-nowrap">${aksiHtml}</td>
           </tr>
         `;
       }).join('') : `<tr><td colspan="5" class="p-6 text-center text-stone-400">Belum ada data user</td></tr>`;
     }
 
-    // =========================================================
-    // LAPORAN & EXPORT PDF (TERPISAH PUTRA & PUTRI + PER KELOMPOK)
-    // =========================================================
     function onFilterLaporanChange() {
       const mode = document.getElementById('filter-laporan-lomba').value;
       const kelDropdown = document.getElementById('filter-laporan-kelompok');
-      if (mode === 'REKAP_KELOMPOK') {
-        kelDropdown.classList.remove('hidden');
-      } else {
-        kelDropdown.classList.add('hidden');
-      }
+      if (mode === 'REKAP_KELOMPOK') kelDropdown.classList.remove('hidden');
+      else kelDropdown.classList.add('hidden');
       renderLaporanTable();
     }
 
     function getLaporanDataset() {
       const genderFilter = document.getElementById('filter-laporan-gender').value;
       const mode = document.getElementById('filter-laporan-lomba').value;
-
       const labelGender = genderFilter === 'PUTRA' ? 'REGU PUTRA' : 'REGU PUTRI';
 
-      const filteredByGender = APP_DATA.penilaian.filter(n => {
-        const kat = getPesertaKategori(n['Nomor Peserta']);
-        return kat === genderFilter;
-      });
+      const filteredByGender = APP_DATA.penilaian.filter(n => getPesertaKategori(n['Nomor Peserta']) === genderFilter);
 
       if (mode === 'REKAP_REGU') {
         const map = {};
@@ -3403,10 +3169,7 @@
 
       if (mode === 'REKAP_KELOMPOK') {
         const selectedKelompok = document.getElementById('filter-laporan-kelompok').value;
-        const lombaDiKelompok = APP_DATA.lombaList
-          .filter(l => l.kelompok === selectedKelompok)
-          .map(l => l.nama);
-
+        const lombaDiKelompok = APP_DATA.lombaList.filter(l => l.kelompok === selectedKelompok).map(l => l.nama);
         const filteredKelompok = filteredByGender.filter(n =>
           lombaDiKelompok.some(namaL => namaL.toLowerCase() === String(n['Nama Lomba'] || '').trim().toLowerCase())
         );
@@ -3443,17 +3206,10 @@
           r.totalKelompok
         ]);
 
-        return {
-          subtitle: `REKAP ${selectedKelompok.toUpperCase()} - ${labelGender}`,
-          headers,
-          rows
-        };
+        return { subtitle: `REKAP ${selectedKelompok.toUpperCase()} - ${labelGender}`, headers, rows };
       }
 
-      const list = mode === 'ALL'
-        ? filteredByGender
-        : filteredByGender.filter(n => n['Nama Lomba'] === mode);
-
+      const list = mode === 'ALL' ? filteredByGender : filteredByGender.filter(n => n['Nama Lomba'] === mode);
       const sortedList = [...list].sort((a, b) => calculateRoundedScore(b['Nilai Juri 1'], b['Nilai Juri 2']) - calculateRoundedScore(a['Nilai Juri 1'], a['Nilai Juri 2']));
 
       return {
@@ -3465,16 +3221,7 @@
           const pInfo = findPesertaByAnyNumber(n['Nomor Peserta']);
           const displayNo = pInfo ? (getDisplayNoPesertaForReg(pInfo['Nomor Peserta']) || n['Nomor Peserta']) : n['Nomor Peserta'];
           const computedTotal = calculateRoundedScore(n['Nilai Juri 1'], n['Nilai Juri 2']);
-          return [
-            idx + 1,
-            displayNo,
-            n['Nama Regu'],
-            n['Nomor Kwarran'],
-            n['Nama Lomba'],
-            n['Nilai Juri 1'] || '-',
-            n['Nilai Juri 2'] || '-',
-            computedTotal
-          ];
+          return [idx + 1, displayNo, n['Nama Regu'], n['Nomor Kwarran'], n['Nama Lomba'], n['Nilai Juri 1'] || '-', n['Nilai Juri 2'] || '-', computedTotal];
         })
       };
     }
@@ -3482,7 +3229,6 @@
     function renderLaporanTable() {
       const dataset = getLaporanDataset();
       document.getElementById('laporan-subjudul').textContent = dataset.subtitle;
-
       document.getElementById('thead-laporan').innerHTML = `<tr>${dataset.headers.map(h => `<th class="p-2.5">${h}</th>`).join('')}</tr>`;
       document.getElementById('tbody-laporan').innerHTML = dataset.rows.length
         ? dataset.rows.map(r => `<tr>${r.map((c, i) => `<td class="p-2.5 ${i === r.length - 1 ? 'font-extrabold text-pramuka-dark' : ''}">${c}</td>`).join('')}</tr>`).join('')
@@ -3516,9 +3262,7 @@
       const genderFilter = document.getElementById('filter-laporan-gender').value;
 
       if (s.logo && s.logo.startsWith('data:image')) {
-        try {
-          doc.addImage(s.logo, 'PNG', 18, 10, 20, 20);
-        } catch (e) {}
+        try { doc.addImage(s.logo, 'PNG', 18, 10, 20, 20); } catch (e) {}
       }
 
       doc.setFont("helvetica", "bold");
@@ -3543,10 +3287,7 @@
       });
 
       let finalY = doc.lastAutoTable.finalY + 12;
-      if (finalY > 165) {
-        doc.addPage();
-        finalY = 20;
-      }
+      if (finalY > 165) { doc.addPage(); finalY = 20; }
 
       doc.setFontSize(9);
       doc.setFont("helvetica", "normal");
